@@ -448,7 +448,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 <div class="sheet-back" id="winSheet" hidden>
   <div class="sheet" role="dialog" aria-labelledby="winTitle">
     <h3 id="winTitle">Web cleared!</h3>
-    <div class="win-time"><b id="winTime">2:41</b><span id="winBest">Best 2:05</span></div>
+    <div class="win-time"><b id="winTime">2:41</b><span id="winBest">Best 2:05</span><span id="winAvg">Avg 2:30</span></div>
     <p id="winText">You found all 13 words.</p>
     <div class="row">
       <button class="btn" id="winHome" type="button">All games</button>
@@ -811,6 +811,8 @@ __GEN__
     const bestEl = $("winBest");
     bestEl.textContent = record ? (prev ? `New best! Old best ${fmt(prev)}` : "First solve, new best!") : `Best ${fmt(prev)}`;
     bestEl.classList.toggle("record", record);
+    const times = store.history.filter((h) => h.size === size && h.level === level).map((h) => h.ms);
+    $("winAvg").textContent = `Avg ${fmt(times.reduce((a, b) => a + b, 0) / times.length)}`;
     const used = HINTS - game.hintsLeft;
     $("winText").textContent = `You found all ${game.puzzle.words.length} words` +
       (used ? ` using ${used} hint${used > 1 ? "s" : ""}` : " with no hints") +

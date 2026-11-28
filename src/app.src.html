@@ -1429,7 +1429,7 @@ __GEN__
     const wins = h.filter((x) => x.won);
     const best = wins.length ? Math.min(...wins.map((x) => x.ms)) : null;
     $("qtStats").innerHTML = "";
-    [["Played", h.length], ["Solved", wins.length], ["Perfect", wins.filter((x) => x.mistakes === 0).length], ["Best time", best !== null ? fmt(best) : "–"]].forEach(([k, v]) => {
+    [["Played", h.length], ["Solved", wins.length], ["% Solved", h.length ? Math.round((wins.length / h.length) * 100) + "%" : "–"], ["Best time", best !== null ? fmt(best) : "–"]].forEach(([k, v]) => {
       const d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
       b.textContent = v; s.textContent = k; d.append(b, s); $("qtStats").appendChild(d);
     });

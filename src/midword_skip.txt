@@ -428,7 +428,6 @@ animalized
 animalizing
 animated
 animating
-aniseed
 ankylosed
 ankylosing
 annealed
@@ -754,7 +753,6 @@ awarding
 awed
 awing
 awned
-awning
 baaed
 baaing
 babbitted
@@ -946,7 +944,6 @@ beaned
 beaning
 bearded
 bearding
-bearing
 beatified
 beatifying
 beating
@@ -965,13 +962,11 @@ beckoning
 beclouded
 beclouding
 becoming
-bed
 bedaubed
 bedaubing
 bedazzled
 bedazzling
 bedded
-bedding
 bedecked
 bedecking
 bedeviled
@@ -1010,7 +1005,6 @@ beggared
 beggaring
 begged
 begging
-beginning
 begirded
 begirding
 begrimed
@@ -1164,10 +1158,8 @@ bilking
 billed
 billeted
 billeting
-billing
 billowed
 billowing
-binding
 binged
 binned
 binning
@@ -1264,7 +1256,6 @@ blenching
 blended
 blending
 blessed
-blessing
 blighted
 blighting
 blinded
@@ -1388,7 +1379,6 @@ boohooed
 boohooing
 booing
 booked
-booking
 bookmarked
 bookmarking
 boomed
@@ -1517,7 +1507,6 @@ brecciated
 brecciating
 bred
 breeching
-breed
 breeding
 breezed
 breezing
@@ -1534,7 +1523,6 @@ bridging
 bridled
 bridling
 briefed
-briefing
 brightened
 brightening
 brimmed
@@ -1615,7 +1603,6 @@ bugged
 bugging
 bugled
 bugling
-building
 bulged
 bulging
 bulked
@@ -1654,7 +1641,6 @@ bungling
 bunked
 bunking
 bunted
-bunting
 buoyed
 buoying
 burbled
@@ -1907,7 +1893,6 @@ carpentering
 carpetbagged
 carpetbagging
 carpeted
-carpeting
 carping
 carpooled
 carpooling
@@ -1920,7 +1905,6 @@ cartooning
 cartwheeled
 cartwheeling
 carved
-carving
 cascaded
 cascading
 caseated
@@ -1932,7 +1916,6 @@ cashed
 cashiered
 cashiering
 cashing
-casing
 casseroled
 casseroling
 castigated
@@ -2186,7 +2169,6 @@ chorusing
 chowed
 chowing
 christened
-christening
 chromed
 chroming
 chronicled
@@ -2305,7 +2287,6 @@ cleaning
 cleansed
 cleansing
 cleared
-clearing
 cleaved
 cleaving
 clenched
@@ -2327,7 +2308,6 @@ clinging
 clinked
 clinking
 clipped
-clipping
 cloaked
 cloaking
 clobbered
@@ -2351,7 +2331,6 @@ closeted
 closeting
 closing
 clothed
-clothing
 clotted
 clotting
 clouded
@@ -2394,7 +2373,6 @@ coarsening
 coasted
 coasting
 coated
-coating
 coatis
 coauthored
 coauthoring
@@ -2994,7 +2972,6 @@ countervailed
 countervailing
 counting
 coupled
-coupling
 couriered
 couriering
 coursed
@@ -3130,7 +3107,6 @@ crosscutting
 crossed
 crosshatched
 crosshatching
-crossing
 crossruffed
 crossruffing
 crouched
@@ -3229,7 +3205,6 @@ cussed
 cussing
 customized
 customizing
-cutting
 cycled
 cycling
 cyclostyled
@@ -4361,7 +4336,6 @@ dramatized
 dramatizing
 draped
 dratted
-drawing
 drawled
 drawling
 dreaded
@@ -4373,7 +4347,6 @@ dredging
 drenched
 drenching
 dressed
-dressing
 dribbled
 dribbling
 dried
@@ -4445,7 +4418,6 @@ dusted
 dusting
 dwarfed
 dwarfing
-dwelling
 dwindled
 dwindling
 dyed
@@ -4460,7 +4432,6 @@ earmarked
 earmarking
 earned
 earning
-earring
 earthed
 earthing
 eased
@@ -4483,7 +4454,6 @@ economizing
 eddied
 eddying
 edged
-edging
 edified
 edifying
 edited
@@ -4701,7 +4671,6 @@ endearing
 endeavored
 endeavoring
 ended
-ending
 endorsed
 endorsing
 endowed
@@ -4738,7 +4707,6 @@ engorging
 engrafted
 engrafting
 engraved
-engraving
 engrossed
 engrossing
 engulfed
@@ -4915,7 +4883,6 @@ estivating
 estranged
 estranging
 etched
-etching
 eternalized
 eternalizing
 eternized
@@ -5212,7 +5179,6 @@ fashioned
 fashioning
 fasted
 fastened
-fastening
 fasting
 fated
 fatheaded
@@ -5254,7 +5220,6 @@ federalizing
 federated
 federating
 feeding
-feeling
 feet
 feigned
 feigning
@@ -5325,7 +5290,6 @@ filing
 filled
 filleted
 filleting
-filling
 filliped
 filliping
 filmed
@@ -5370,7 +5334,6 @@ fishtailed
 fishtailing
 fissured
 fitted
-fitting
 fixated
 fixating
 fixed
@@ -5416,7 +5379,6 @@ flatting
 flaunted
 flaunting
 flavored
-flavoring
 flawed
 flawing
 flayed
@@ -5467,7 +5429,6 @@ flooding
 floodlighted
 floodlighting
 floored
-flooring
 flopped
 flopping
 flossed
@@ -5546,7 +5507,6 @@ fooled
 fooling
 footballing
 footed
-footing
 footled
 footling
 footnoted
@@ -5566,7 +5526,6 @@ fording
 forearmed
 forearming
 foreboded
-foreboding
 forecasting
 foreclosed
 foreclosing
@@ -5723,7 +5682,6 @@ fronted
 fronting
 frostbiting
 frosted
-frosting
 frothed
 frothing
 frowned
@@ -5861,7 +5819,6 @@ gatecrashed
 gatecrashing
 gated
 gathered
-gathering
 gating
 gauged
 gauging
@@ -5987,7 +5944,6 @@ glitched
 glitching
 glittered
 glittering
-gloaming
 gloated
 gloating
 globalized
@@ -6110,7 +6066,6 @@ greasing
 greened
 greening
 greeted
-greeting
 grepped
 grepping
 gridded
@@ -6287,9 +6242,7 @@ handshaking
 hanged
 hanging
 hankered
-hankering
 happened
-happening
 harangued
 haranguing
 harassed
@@ -6360,7 +6313,6 @@ headbutting
 headed
 headhunted
 headhunting
-heading
 headlined
 headlining
 headquartered
@@ -6369,7 +6321,6 @@ healed
 healing
 heaped
 heaping
-hearing
 hearkened
 hearkening
 heartbreaking
@@ -6409,7 +6360,6 @@ heliographed
 heliographing
 helmeted
 helped
-helping
 hemmed
 hemming
 hemorrhaged
@@ -6426,7 +6376,6 @@ herded
 herding
 herniated
 herniating
-herring
 hesitated
 hesitating
 heterodyned
@@ -6594,7 +6543,6 @@ housebreaking
 housecleaned
 housecleaning
 housed
-housing
 hovered
 hovering
 howled
@@ -6695,7 +6643,6 @@ hypothesized
 hypothesizing
 iceboating
 iced
-icing
 idealized
 idealizing
 ideated
@@ -6977,11 +6924,9 @@ injured
 injuring
 inked
 inking
-inkling
 inlaying
 innervated
 innervating
-inning
 innovated
 innovating
 inoculated
@@ -7421,7 +7366,6 @@ kilned
 kilning
 kilted
 kindled
-kindling
 kinked
 kinking
 kipped
@@ -7520,7 +7464,6 @@ lanced
 lanceted
 lancing
 landed
-landing
 landscaped
 landscaping
 landsliding
@@ -7619,7 +7562,6 @@ leering
 legalized
 legalizing
 legged
-legging
 legislated
 legislating
 legitimated
@@ -7630,7 +7572,6 @@ legitimized
 legitimizing
 leis
 leisured
-lemming
 lending
 lengthened
 lengthening
@@ -7639,7 +7580,6 @@ leotarded
 lessened
 lessening
 lettered
-lettering
 letting
 levanted
 levanting
@@ -7703,7 +7643,6 @@ linearized
 lined
 lingered
 lingering
-lining
 linked
 linking
 linted
@@ -7729,7 +7668,6 @@ lisping
 listed
 listened
 listening
-listing
 litchis
 literalized
 literalizing
@@ -7766,7 +7704,6 @@ locating
 locked
 locking
 lodged
-lodging
 lofted
 lofting
 logged
@@ -7782,7 +7719,6 @@ lollygagged
 lollygagging
 longed
 longhaired
-longing
 looked
 looking
 loomed
@@ -8039,7 +7975,6 @@ maxing
 maxis
 meandered
 meandering
-meaning
 measured
 measuring
 mechanized
@@ -8052,7 +7987,6 @@ medicated
 medicating
 meditated
 meditating
-meeting
 megaphoned
 megaphoning
 melded
@@ -8233,7 +8167,6 @@ misfired
 misfiring
 misfitted
 misfitting
-misgiving
 misgoverned
 misgoverning
 misguided
@@ -8349,7 +8282,6 @@ moisturizing
 molded
 moldered
 moldering
-molding
 mollified
 mollifying
 mollycoddled
@@ -8384,10 +8316,8 @@ mooning
 moonlighted
 moonlighting
 moored
-mooring
 mooted
 mooting
-moped
 moping
 mopped
 mopping
@@ -8434,7 +8364,6 @@ mounding
 mountaineered
 mountaineering
 mounted
-mounting
 mourned
 mourning
 moused
@@ -8591,7 +8520,6 @@ nesting
 nestled
 nestling
 netted
-netting
 nettled
 nettling
 networked
@@ -8750,11 +8678,9 @@ offed
 offended
 offending
 offered
-offering
 offhanded
 officiated
 officiating
-offing
 offloaded
 offloading
 offsetting
@@ -8780,7 +8706,6 @@ opalescing
 opaqued
 opaquing
 opened
-opening
 operated
 operating
 opined
@@ -8869,7 +8794,6 @@ outguessing
 outgunned
 outgunning
 outhitting
-outing
 outlasted
 outlasting
 outlawed
@@ -8895,7 +8819,6 @@ outplayed
 outplaying
 outpointed
 outpointing
-outpouring
 outproduced
 outproducing
 outputted
@@ -9173,7 +9096,6 @@ packaging
 packed
 packing
 padded
-padding
 paddled
 paddling
 paddocked
@@ -9187,7 +9109,6 @@ paging
 pained
 paining
 painted
-painting
 paired
 pairing
 palatalized
@@ -9220,7 +9141,6 @@ pandered
 pandering
 paned
 paneled
-paneling
 panhandled
 panhandling
 panicled
@@ -9595,7 +9515,6 @@ pioneered
 pioneering
 piped
 pipelining
-piping
 pipped
 pipping
 piqued
@@ -9689,7 +9608,6 @@ plugged
 plugging
 plumaged
 plumbed
-plumbing
 plumed
 pluming
 plummeted
@@ -9817,7 +9735,6 @@ possessing
 postdated
 postdating
 posted
-posting
 postmarked
 postmarking
 postponed
@@ -9949,7 +9866,6 @@ prejudged
 prejudging
 prejudiced
 prejudicing
-premed
 premeditated
 premeditating
 premiered
@@ -10383,7 +10299,6 @@ ragis
 raided
 raiding
 railed
-railing
 railroaded
 railroading
 rained
@@ -10413,7 +10328,6 @@ randomizing
 ranged
 ranging
 ranked
-ranking
 rankled
 rankling
 ransacked
@@ -10438,7 +10352,6 @@ ratcheting
 rated
 ratified
 ratifying
-rating
 ratiocinated
 ratiocinating
 rationalized
@@ -10613,7 +10526,6 @@ recirculating
 recited
 reciting
 reckoned
-reckoning
 reclaimed
 reclaiming
 reclassified
@@ -10720,7 +10632,6 @@ recused
 recusing
 recycled
 recycling
-red
 redacted
 redacting
 reddened
@@ -11566,7 +11477,6 @@ rimed
 riming
 rimmed
 rimming
-ring
 ringed
 ringing
 rinsed
@@ -11632,7 +11542,6 @@ romanticizing
 romped
 romping
 roofed
-roofing
 rooked
 rooking
 roomed
@@ -11699,13 +11608,11 @@ ruffed
 ruffing
 ruffled
 ruffling
-rugged
 rugging
 ruined
 ruing
 ruining
 ruled
-ruling
 rumbaed
 rumbaing
 rumbled
@@ -11834,10 +11741,8 @@ savvied
 savvying
 sawed
 sawing
-saying
 scabbed
 scabbing
-scaffolding
 scagged
 scalded
 scalding
@@ -11951,9 +11856,7 @@ screamed
 screaming
 screeched
 screeching
-screed
 screened
-screening
 scribbled
 scribbling
 scribed
@@ -12016,7 +11919,6 @@ searching
 seared
 searing
 seasoned
-seasoning
 seated
 seating
 seceded
@@ -12113,8 +12015,6 @@ serrated
 served
 serviced
 servicing
-serving
-setting
 settled
 settling
 severed
@@ -12168,19 +12068,16 @@ sheathed
 sheathing
 sheaved
 sheaving
-shed
 shedding
 sheered
 sheering
 sheeted
-sheeting
 shelled
 shellfishing
 shelling
 sheltered
 sheltering
 shelved
-shelving
 shepherded
 shepherding
 shewed
@@ -12191,7 +12088,6 @@ shielding
 shifted
 shifting
 shilled
-shilling
 shimmed
 shimmered
 shimmering
@@ -12319,7 +12215,6 @@ sideswiped
 sideswiping
 sidetracked
 sidetracking
-siding
 sidled
 sidling
 sieved
@@ -12572,7 +12467,6 @@ smarting
 smashed
 smashing
 smattered
-smattering
 smeared
 smearing
 smelled
@@ -13125,7 +13019,6 @@ stitching
 stockaded
 stockading
 stocked
-stocking
 stockinged
 stockpiled
 stockpiling
@@ -13239,7 +13132,6 @@ studding
 studied
 studying
 stuffed
-stuffing
 stultified
 stultifying
 stumbled
@@ -13272,7 +13164,6 @@ subduing
 subedited
 subediting
 subflooring
-subheading
 subjected
 subjecting
 subjoined
@@ -13340,7 +13231,6 @@ suctioned
 suctioning
 sued
 suffered
-suffering
 sufficed
 sufficing
 suffixed
@@ -13842,7 +13732,6 @@ tiffing
 tightened
 tightening
 tiled
-tiling
 tilled
 tilling
 tilted
@@ -13944,7 +13833,6 @@ tootling
 toped
 toping
 topped
-topping
 toppled
 toppling
 torched
@@ -14128,7 +14016,6 @@ triggering
 trilled
 trilling
 trimmed
-trimming
 tripled
 triplicated
 triplicating
@@ -14191,7 +14078,6 @@ trysted
 trysting
 tsunamis
 tubed
-tubing
 tucked
 tuckered
 tuckering
@@ -14229,7 +14115,6 @@ twanged
 twanging
 tweaked
 tweaking
-tweed
 tweeted
 tweeting
 tweezed
@@ -14396,7 +14281,6 @@ understated
 understating
 understudied
 understudying
-undertaking
 undervalued
 undervaluing
 underwhelmed
@@ -14600,7 +14484,6 @@ uprated
 uprating
 upreared
 uprearing
-uprising
 uprooted
 uprooting
 upsetting
@@ -14826,7 +14709,6 @@ vulgarized
 vulgarizing
 vying
 wadded
-wadding
 waddled
 waddling
 waded
@@ -14847,7 +14729,6 @@ waging
 wailed
 wailing
 wainscoted
-wainscoting
 waisted
 waited
 waiting
@@ -14897,7 +14778,6 @@ warmed
 warming
 warmongering
 warned
-warning
 warped
 warping
 warranted
@@ -14955,7 +14835,6 @@ weatherstripping
 weaved
 weaving
 webbed
-webbing
 webcasting
 wedded
 wedged
@@ -15129,7 +15008,6 @@ wired
 wirehaired
 wiretapped
 wiretapping
-wiring
 wisecracked
 wisecracking
 wised
@@ -15212,7 +15090,6 @@ wrested
 wresting
 wrestled
 wrestling
-wretched
 wriggled
 wriggling
 wringing
@@ -15244,7 +15121,6 @@ yawping
 yeaned
 yeaning
 yearned
-yearning
 yelled
 yelling
 yellowed

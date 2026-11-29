@@ -14,6 +14,7 @@ abandonedly
 abandonment
 abase
 abased
+abasement
 abash
 abashed
 abashedly
@@ -979,12 +980,14 @@ advertence
 advertent
 adverting
 advertised
+advertisement
 advertorial
 advisability
 advisable
 advisably
 advisedly
 advisee
+advisement
 advising
 advocaat
 advocacy
@@ -2140,6 +2143,7 @@ amputee
 amrita
 amusable
 amusedly
+amusement
 amusingly
 amygdala
 amygdalate
@@ -2382,6 +2386,7 @@ angiography
 angiology
 angioma
 angioplasty
+angiosperm
 angiotensin
 angled
 anglepoise
@@ -3126,6 +3131,7 @@ appealingly
 appeasable
 appease
 appeased
+appeasement
 appeaser
 appeasing
 appel
@@ -3523,6 +3529,7 @@ armure
 armyworm
 arnica
 aroid
+aromatherapist
 aromatherapy
 aromatic
 aromatically
@@ -3577,6 +3584,12 @@ arrowwood
 arrowworm
 arrowy
 arroyo
+arsenal
+arsenate
+arsenic
+arsenical
+arsenide
+arsenite
 arsine
 arsing
 arsis
@@ -3593,6 +3606,7 @@ arterializing
 arteriolar
 arteriole
 arteriosclerosis
+arteriosclerotic
 arteriotomy
 arteriovenous
 arteritis
@@ -3996,6 +4010,7 @@ athematic
 athenaeum
 atheroma
 atherosclerosis
+atherosclerotic
 athirst
 athletically
 athleticism
@@ -5139,6 +5154,7 @@ baselessness
 baseline
 basely
 baseman
+basement
 baseness
 basenji
 basenjis
@@ -5659,6 +5675,7 @@ bemocking
 bemuse
 bemused
 bemusedly
+bemusement
 bemusing
 bename
 benched
@@ -6912,7 +6929,6 @@ bollard
 bollix
 bollixed
 bollixing
-bollocking
 bollworm
 bolo
 bologna
@@ -6927,6 +6943,7 @@ bolthole
 boltonia
 boltrope
 bolus
+bomb
 bombacaceous
 bombard
 bombarded
@@ -6939,6 +6956,9 @@ bombastic
 bombastically
 bombazine
 bombe
+bombed
+bomber
+bombing
 bombproof
 bombshell
 bombsight
@@ -7081,10 +7101,12 @@ bootstrap
 bootstrapped
 bootstrapping
 booty
+booze
 boozed
 boozer
 boozier
 booziest
+boozing
 boozy
 bopped
 bopper
@@ -7932,8 +7954,6 @@ bugaboo
 bugbane
 bugbear
 bugeye
-buggering
-buggery
 buggier
 buggiest
 bughouse
@@ -8011,9 +8031,6 @@ bullock
 bullpen
 bullring
 bullseye
-bullshitted
-bullshitter
-bullshitting
 bullwhip
 bullyboy
 bullying
@@ -9320,6 +9337,7 @@ caseinogen
 caseload
 casemaker
 casemate
+casement
 caseose
 caseous
 casern
@@ -10140,6 +10158,7 @@ chaster
 chastest
 chastise
 chastised
+chastisement
 chastiser
 chastising
 chasuble
@@ -10282,6 +10301,7 @@ chemosynthetic
 chemotaxes
 chemotaxis
 chemotherapeutic
+chemotherapist
 chemotherapy
 chemotropism
 chemurgic
@@ -10366,7 +10386,6 @@ chickenhearted
 chickenheartedness
 chickening
 chickenpox
-chickenshit
 chickpea
 chickweed
 chicle
@@ -11619,6 +11638,7 @@ cobwebbier
 cobwebbiest
 cobwebby
 coca
+cocaine
 cocainism
 cocainize
 cocainized
@@ -12641,6 +12661,7 @@ condoled
 condolence
 condolent
 condoling
+condominium
 condonable
 condonation
 condone
@@ -13746,6 +13767,7 @@ corporeality
 corporeally
 corporeity
 corposant
+corpse
 corpsman
 corpsmen
 corpulence
@@ -14320,18 +14342,12 @@ crannied
 crannog
 cranny
 crape
-crapped
-crapper
 crappie
-crappier
-crappiest
-crapping
 crapshoot
 crapshooter
 crapulence
 crapulent
 crapulous
-crapy
 craquelure
 crasher
 crashingly
@@ -14484,6 +14500,7 @@ cresting
 crestless
 cretaceous
 cretic
+cretin
 cretinism
 cretinoid
 cretinous
@@ -14556,6 +14573,8 @@ crinose
 crinum
 criollo
 cripes
+cripple
+crippled
 crippler
 crippleware
 crippling
@@ -14695,6 +14714,9 @@ crosswalk
 crossway
 crosswind
 crosswise
+crotchet
+crotchetiness
+crotchety
 croton
 crouch
 crouched
@@ -17975,6 +17997,7 @@ disburdening
 disbursal
 disburse
 disbursed
+disbursement
 disburser
 disbursing
 discalced
@@ -18218,6 +18241,7 @@ disforested
 disforesting
 disfranchise
 disfranchised
+disfranchisement
 disfranchising
 disfrock
 disgorge
@@ -19189,8 +19213,6 @@ doubtlessly
 doubtlessness
 douce
 douceur
-douche
-douched
 douching
 doughboy
 doughier
@@ -19932,6 +19954,7 @@ earwig
 earwitness
 eased
 easeful
+easement
 easiness
 easing
 eastbound
@@ -20858,6 +20881,7 @@ encapsulation
 encarnalize
 encase
 encased
+encasement
 encasing
 encaustic
 enceinte
@@ -21018,6 +21042,7 @@ endorphin
 endorsable
 endorse
 endorsee
+endorsement
 endorser
 endorsing
 endorsor
@@ -21026,6 +21051,7 @@ endoscopic
 endoscopy
 endoskeleton
 endosmosis
+endosperm
 endospore
 endosteum
 endostosis
@@ -21090,6 +21116,7 @@ enforcer
 enforcing
 enfranchise
 enfranchised
+enfranchisement
 enfranchising
 engager
 engagingly
@@ -23180,7 +23207,6 @@ fanjet
 fanlight
 fanned
 fanning
-fanny
 fanon
 fantail
 fantailed
@@ -23245,8 +23271,6 @@ farrowing
 farseeing
 farsighted
 farsightedness
-fart
-farted
 farthermost
 farthest
 farthing
@@ -25428,7 +25452,6 @@ friendliness
 frieze
 frig
 frigate
-frigged
 frighted
 frighteners
 frighteningly
@@ -28102,6 +28125,7 @@ gunk
 gunky
 gunlock
 gunmaker
+gunman
 gunmen
 gunmetal
 gunned
@@ -28202,6 +28226,7 @@ gymnast
 gymnastic
 gymnastically
 gymnosophist
+gymnosperm
 gymslip
 gynaeceum
 gynandromorph
@@ -28395,7 +28420,6 @@ haler
 halest
 halfback
 halfbeak
-halfbreed
 halfcocked
 halfhearted
 halfheartedly
@@ -28406,6 +28430,7 @@ halfpennyworth
 halftime
 halftone
 halftrack
+halfwit
 halfwitted
 halibut
 halide
@@ -29109,14 +29134,12 @@ hellebore
 heller
 hellfire
 hellgrammite
-hellhole
 hellhound
 hellion
 hellish
 hellishly
 hellishness
 hellkite
-helluva
 helmeted
 helminth
 helminthiasis
@@ -29343,6 +29366,7 @@ herniorrhaphy
 herniotomy
 heroical
 heroically
+heroin
 heroism
 heronry
 herp
@@ -30101,7 +30125,6 @@ horseplay
 horseplayer
 horseracing
 horseradish
-horseshit
 horseshoe
 horseshoed
 horseshoeing
@@ -30718,6 +30741,7 @@ hypnogenesis
 hypnogogic
 hypnology
 hypnoses
+hypnotherapist
 hypnotherapy
 hypnotic
 hypnotically
@@ -31113,6 +31137,7 @@ imamate
 imaret
 imbalance
 imbalanced
+imbecile
 imbecilic
 imbecility
 imbibe
@@ -34592,6 +34617,7 @@ junket
 junketed
 junketeer
 junketing
+junkie
 junkier
 junkiest
 junking
@@ -34931,6 +34957,7 @@ kilderkin
 kill
 killdeer
 killed
+killer
 killick
 killifish
 killing
@@ -36481,6 +36508,7 @@ lingam
 lingcod
 lingered
 lingerer
+lingerie
 lingering
 lingeringly
 lingo
@@ -40503,7 +40531,6 @@ mothball
 mothballed
 mothballing
 mothered
-motherfucking
 motherhood
 mothering
 motherless
@@ -40872,6 +40899,9 @@ muon
 murage
 mural
 muralist
+murder
+murdered
+murderer
 murderess
 murderously
 murderousness
@@ -41176,6 +41206,9 @@ naiver
 naivest
 naivete
 naivety
+naked
+nakedly
+nakedness
 naker
 nakfa
 namable
@@ -42475,7 +42508,6 @@ noodled
 noodlehead
 noodling
 nook
-nookie
 nooky
 noonday
 noontide
@@ -42663,12 +42695,16 @@ nucleotidase
 nucleotide
 nuclide
 nuclidic
+nude
+nuder
+nudest
 nudge
 nudged
 nudging
 nudibranch
 nudicaul
 nudism
+nudity
 nudnick
 nudnik
 nugatory
@@ -45176,6 +45212,7 @@ panoramic
 panpipe
 panpsychist
 pansophy
+pansy
 pantalets
 pantaloon
 pantechnicon
@@ -45884,7 +45921,6 @@ peccant
 peccary
 peccavi
 pecked
-pecker
 pecking
 peckish
 pectase
@@ -47130,6 +47166,7 @@ physiological
 physiologically
 physiologist
 physiotherapeutic
+physiotherapist
 physiotherapy
 physiotype
 physique
@@ -47340,6 +47377,12 @@ pilsner
 pily
 pimento
 pimiento
+pimpernel
+pimple
+pimpled
+pimplier
+pimpliest
+pimply
 pinafore
 pinata
 pinball
@@ -47492,8 +47535,6 @@ pishogue
 pismire
 piso
 pisolite
-pisser
-pissoir
 pistachio
 pistareen
 piste
@@ -49412,7 +49453,6 @@ priapitis
 pricey
 pricier
 priciest
-prick
 pricked
 pricker
 pricket
@@ -50352,6 +50392,7 @@ psychosurgery
 psychotechnics
 psychotechnology
 psychotherapeutic
+psychotherapist
 psychotherapy
 psychotically
 psychotomimetic
@@ -51311,6 +51352,7 @@ radiotelegraphy
 radiotelephone
 radiotelephonic
 radiotelephony
+radiotherapist
 radiotherapy
 radiothermy
 radiothorium
@@ -52945,6 +52987,7 @@ reigniting
 reimbursable
 reimburse
 reimbursed
+reimbursement
 reimbursing
 reimport
 reimporting
@@ -54055,6 +54098,9 @@ retaliating
 retaliative
 retaliator
 retaliatory
+retardant
+retardation
+retarder
 retaste
 retaught
 retch
@@ -54590,6 +54636,7 @@ riffle
 riffled
 riffling
 riffraff
+rifle
 rifled
 rifleman
 riflemen
@@ -56241,6 +56288,7 @@ scleroprotein
 sclerosed
 scleroses
 sclerosis
+sclerotic
 sclerotomy
 sclerous
 scoff
@@ -57379,7 +57427,6 @@ shafted
 shafting
 shag
 shagbark
-shagged
 shaggier
 shaggiest
 shagginess
@@ -58507,6 +58554,7 @@ slagged
 slagging
 slaggy
 slagheap
+slain
 slake
 slaked
 slaking
@@ -58555,6 +58603,7 @@ slaughtered
 slaughterer
 slaughterhouse
 slaughtering
+slave
 slaved
 slaveholder
 slaver
@@ -58568,6 +58617,7 @@ slavishly
 slavishness
 slavocracy
 slaw
+slay
 slayed
 slaying
 sleave
@@ -59264,7 +59314,6 @@ sodded
 sodden
 soddenly
 soddenness
-sodding
 sodium
 sodomite
 sodomize
@@ -59921,6 +59970,7 @@ spendable
 spender
 spendthrift
 speos
+spermaceti
 sperrylite
 spessartite
 spew
@@ -60365,7 +60415,6 @@ spuming
 spumoni
 spumous
 spumy
-spunk
 spunkier
 spunkiest
 spunky
@@ -60513,7 +60562,10 @@ squishing
 squishy
 sriracha
 sruti
+stab
+stabbed
 stabber
+stabbing
 stabile
 stabilization
 stabilized
@@ -61690,6 +61742,7 @@ subauricular
 subaverage
 subaxillary
 subbase
+subbasement
 subbed
 subbing
 subbranch
@@ -62164,6 +62217,7 @@ suggestively
 suggestiveness
 suicidal
 suicidally
+suicide
 suint
 suitability
 suitableness
@@ -64336,6 +64390,7 @@ therap
 therapeutical
 therapeutically
 therapeutist
+therapist
 therapsid
 thereabout
 thereat
@@ -64500,6 +64555,7 @@ thornier
 thorniest
 thornily
 thorniness
+thorny
 thoron
 thoroughbred
 thorougher
@@ -66447,7 +66503,6 @@ turbosupercharger
 turbot
 turbulent
 turbulently
-turd
 turdine
 turducken
 tureen
@@ -66586,7 +66641,6 @@ twinge
 twinged
 twinging
 twining
-twink
 twinkled
 twinkler
 twinkling
@@ -69498,6 +69552,7 @@ vacuumed
 vacuuming
 vadose
 vagabond
+vagabondage
 vagabonded
 vagabonding
 vagal
@@ -71011,6 +71066,7 @@ weaned
 weaner
 weaning
 weanling
+weapon
 weaponeer
 weaponize
 weaponized
@@ -72099,9 +72155,6 @@ wunderkind
 wunderkinder
 wurst
 wuss
-wussier
-wussiest
-wussy
 wynd
 xanthate
 xanthein

@@ -285,6 +285,7 @@ god
 goo
 got
 gum
+gun
 gut
 guv
 guy
@@ -318,7 +319,6 @@ hip
 his
 hit
 hmm
-ho
 hob
 hod
 hoe

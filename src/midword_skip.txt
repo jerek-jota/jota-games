@@ -1370,6 +1370,8 @@ bolted
 bolting
 bombarded
 bombarding
+bombed
+bombing
 bonded
 bonding
 boned
@@ -1405,6 +1407,8 @@ bootlicked
 bootlicking
 bootstrapped
 bootstrapping
+boozed
+boozing
 bopped
 bopping
 bordered
@@ -1630,8 +1634,6 @@ bullfighting
 bullheaded
 bullied
 bulling
-bullshitted
-bullshitting
 bullying
 bullyragged
 bullyragging
@@ -3097,6 +3099,8 @@ cringed
 cringing
 crinkled
 crinkling
+crippled
+crippling
 crisped
 crisping
 crisscrossed
@@ -4320,7 +4324,6 @@ doubled
 doubling
 doubted
 doubting
-douched
 douching
 doused
 dousing
@@ -5202,8 +5205,6 @@ farmed
 farming
 farrowed
 farrowing
-farted
-farting
 fascicled
 fascinated
 fascinating
@@ -5697,8 +5698,6 @@ fricasseeing
 fried
 friended
 friending
-frigged
-frigging
 frighted
 frightened
 frightening
@@ -8491,6 +8490,8 @@ munged
 munging
 munitioned
 munitioning
+murdered
+murdering
 murmured
 murmuring
 muscled
@@ -9567,6 +9568,7 @@ pillowed
 pillowing
 piloted
 piloting
+pimpled
 pincered
 pinched
 pinching
@@ -11545,6 +11547,8 @@ riffed
 riffing
 riffled
 riffling
+rifled
+rifling
 rifted
 rifting
 rigged
@@ -12130,8 +12134,6 @@ shadowed
 shadowing
 shafted
 shafting
-shagged
-shagging
 shaking
 shambled
 shambling
@@ -12477,8 +12479,12 @@ slating
 slatted
 slaughtered
 slaughtering
+slaved
 slavered
 slavering
+slaving
+slayed
+slaying
 sledded
 sledding
 sledged
@@ -12691,7 +12697,6 @@ socializing
 socked
 socking
 sodded
-sodding
 sodomized
 sodomizing
 softened
@@ -12981,6 +12986,8 @@ squirted
 squirting
 squished
 squishing
+stabbed
+stabbing
 stabilized
 stabilizing
 stabled

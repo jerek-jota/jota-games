@@ -548,8 +548,11 @@ __GEN__
   }
   function ensureGame(N) {
     const g = store[key("g", N)];
-    if (g && g.puzzle && g.found.length < g.puzzle.words.length) {
-      g.bonus = g.bonus || []; g.order = g.order || g.found.slice(); g.elapsed = g.elapsed || 0;
+    // A saved board is dropped if any of its words has since been removed from the word list.
+    const valid = g && g.puzzle && g.puzzle.words.every((w) => window.JotaWords.isWord(w.word));
+    if (valid && g.found.length < g.puzzle.words.length) {
+      g.bonus = (g.bonus || []).filter((w) => window.JotaWords.isWord(w));
+      g.order = (g.order || g.found.slice()).filter((w) => g.found.includes(w) || g.bonus.includes(w)); g.elapsed = g.elapsed || 0;
       return g;
     }
     const fresh = newGame(N);
@@ -1187,7 +1190,7 @@ __GEN__
 
   // ---------- screens ----------
   function open() {
-    game = store.game && !store.game.done ? store.game : newGame();
+    game = store.game && !store.game.done && W.midOk(store.game.secret) ? store.game : newGame();
     typed = "";
     document.querySelectorAll(".screen").forEach((el) => (el.hidden = el.id !== "midword"));
     $("mwSheet").hidden = true;

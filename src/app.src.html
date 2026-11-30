@@ -534,13 +534,21 @@ __GEN__
   let els = null;    // svg element refs
   let busy = false;
 
-  // Longer words (6+ letters) from the last 10 boards of this size and level are never on the next board.
-  // Every word from the last 5 boards is also kept off when possible: up to 12 boards are tried and
-  // the one with the fewest of those words wins (usually the first board with none).
-  const RECENT_BOARDS = 10, RECENT_MIN = 6, RECENT_ALL = 5, BOARD_TRIES = 12;
+  // One history shared by every size and level, covering the last 10 boards played.
+  // Longer words (6+ letters) from those boards are never on the next board. Every other word from them
+  // is kept off when possible: up to 12 boards are tried and the one with the fewest of those words wins
+  // (usually the first board with none).
+  const RECENT_BOARDS = 10, RECENT_MIN = 6, RECENT_ALL = 10, BOARD_TRIES = 12;
+  // Older saves kept a history per size and level; fold those into the shared one once.
+  if (!Array.isArray(store.recentAll)) {
+    const old = Object.keys(store).filter((k) => /^recent(All)?[45](easy|medium|hard)$/.test(k));
+    store.recentAll = old.filter((k) => k.startsWith("recentAll")).flatMap((k) => store[k]).slice(-RECENT_ALL);
+    store.recentLong = old.filter((k) => !k.startsWith("recentAll")).flatMap((k) => store[k]).slice(-RECENT_BOARDS);
+    old.forEach((k) => delete store[k]);
+  }
   function newGame(N) {
-    const rk = key("recent", N), recent = Array.isArray(store[rk]) ? store[rk] : [];
-    const ak = key("recentAll", N), recentAll = Array.isArray(store[ak]) ? store[ak] : [];
+    const rk = "recentLong", recent = Array.isArray(store[rk]) ? store[rk] : [];
+    const ak = "recentAll", recentAll = Array.isArray(store[ak]) ? store[ak] : [];
     const avoid = new Set(recent.flat()), lately = new Set(recentAll.flat());
     let p = null, bestScore = Infinity, tries = 0;
     while (tries++ < 40) {

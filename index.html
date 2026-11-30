@@ -335,7 +335,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <button class="card-stats" id="qtStatsBtn" type="button" aria-label="Quads stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="qtPlay" type="button"><b>Play</b><small id="qtProg"></small></button>
   </article>
-  <p class="version">Version Nov 29, 6:10 AM</p>
+  <p class="version">Version Nov 29, 10:50 PM</p>
 </section>
 
 <section class="screen" id="game" hidden>
@@ -725,16 +725,26 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
   let els = null;    // svg element refs
   let busy = false;
 
-  // Longer words (6+ letters) from the last 10 boards of this size and level are kept off the next board.
-  // Short words like RENT or RATE are allowed to come back.
-  const RECENT_BOARDS = 10, RECENT_MIN = 6;
+  // Longer words (6+ letters) from the last 10 boards of this size and level are never on the next board.
+  // Every word from the last 5 boards is also kept off when possible: up to 12 boards are tried and
+  // the one with the fewest of those words wins (usually the first board with none).
+  const RECENT_BOARDS = 10, RECENT_MIN = 6, RECENT_ALL = 5, BOARD_TRIES = 12;
   function newGame(N) {
     const rk = key("recent", N), recent = Array.isArray(store[rk]) ? store[rk] : [];
-    const avoid = new Set(recent.flat());
-    let p = null, seed, tries = 0;
-    while (!p && tries++ < 40) { seed = Math.floor(Math.random() * 2 ** 31); p = generatePuzzle(N, seed, words, level, avoid); }
-    while (!p) { seed = Math.floor(Math.random() * 2 ** 31); p = generatePuzzle(N, seed, words, level); }
-    store[rk] = recent.concat([p.words.map((w) => w.word).filter((w) => w.length >= RECENT_MIN)]).slice(-RECENT_BOARDS);
+    const ak = key("recentAll", N), recentAll = Array.isArray(store[ak]) ? store[ak] : [];
+    const avoid = new Set(recent.flat()), lately = new Set(recentAll.flat());
+    let p = null, bestScore = Infinity, tries = 0;
+    while (tries++ < 40) {
+      const q = generatePuzzle(N, Math.floor(Math.random() * 2 ** 31), words, level, avoid);
+      if (!q) continue;
+      const score = q.words.filter((w) => lately.has(w.word)).length;
+      if (score < bestScore) { p = q; bestScore = score; }
+      if (score === 0 || tries >= BOARD_TRIES) break;
+    }
+    while (!p) p = generatePuzzle(N, Math.floor(Math.random() * 2 ** 31), words, level);
+    const ws = p.words.map((w) => w.word);
+    store[rk] = recent.concat([ws.filter((w) => w.length >= RECENT_MIN)]).slice(-RECENT_BOARDS);
+    store[ak] = recentAll.concat([ws]).slice(-RECENT_ALL);
     return { puzzle: p, found: [], bonus: [], order: [], hintsLeft: HINTS, hinted: null, elapsed: 0 };
   }
   function ensureGame(N) {

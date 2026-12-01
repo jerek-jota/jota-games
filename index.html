@@ -152,6 +152,8 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 .node.ok circle { fill: var(--good); }
 .node.ok text { fill: var(--accent-ink); }
 .node.hinted circle { stroke: var(--accent); stroke-width: 5; stroke-dasharray: 9 7; }
+.node.hint-start circle { stroke-dasharray: none; stroke-width: 6; }
+#hintpath { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 13; pointer-events: none; }
 #selpath { fill: none; stroke: var(--accent); stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 #selpath.ok { stroke: var(--good); }
 #selpath.bonus { stroke: var(--bonus); }
@@ -335,7 +337,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <button class="card-stats" id="qtStatsBtn" type="button" aria-label="Quads stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="qtPlay" type="button"><b>Play</b><small id="qtProg"></small></button>
   </article>
-  <p class="version">Version Nov 30, 7:49 AM</p>
+  <p class="version">Version Dec 1, 7:12 AM</p>
 </section>
 
 <section class="screen" id="game" hidden>
@@ -347,12 +349,11 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <span class="spacer"></span>
     <span class="timer" id="timer" aria-label="Time">0:00</span>
     <span class="spacer"></span>
-    <button class="icon-btn" id="restartBtn" type="button" aria-label="Restart puzzle">
-      <svg viewBox="0 0 32 32"><path d="M25 16a9 9 0 1 1-3-6.7"/><path d="M23 4v6h-6"/></svg>
+    <button class="icon-btn" id="rotateBtn" type="button" aria-label="Rotate the board">
+      <svg viewBox="0 0 32 32"><rect x="4.5" y="14.5" width="13" height="13" rx="2.5"/><path d="M10 8.5h4a11 11 0 0 1 11 11v1.5"/><path d="M21 18l4 4 4-4"/></svg>
     </button>
-    <button class="icon-btn" id="hintBtn" type="button" aria-label="Use a hint">
+    <button class="icon-btn" id="hintBtn" type="button" aria-label="Show a remaining word">
       <svg viewBox="0 0 32 32"><path d="M12 22c0-3-4-5-4-10a8 8 0 0 1 16 0c0 5-4 7-4 10z"/><path d="M12.5 26h7M14 29.5h4"/></svg>
-      <span class="badge" id="hintCount">3</span>
     </button>
   </div>
   <div class="status">
@@ -375,9 +376,6 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <span class="spacer"></span>
     <button class="icon-btn" id="mwHint" type="button" aria-label="Reveal the next letter">
       <svg viewBox="0 0 32 32"><path d="M12 22c0-3-4-5-4-10a8 8 0 0 1 16 0c0 5-4 7-4 10z"/><path d="M12.5 26h7M14 29.5h4"/></svg>
-    </button>
-    <button class="icon-btn" id="mwGiveUp" type="button" aria-label="Give up">
-      <svg viewBox="0 0 32 32"><path d="M8 28V5"/><path d="M8 6h15l-3 5 3 5H8"/></svg>
     </button>
   </div>
   <div class="status">
@@ -702,7 +700,6 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
 <script>
 (function () {
   const STORE_KEY = "jota.letterweb.v1";
-  const HINTS = 3;
   const words = window.JotaWords.list;
   const $ = (id) => document.getElementById(id);
   const SVGNS = "http://www.w3.org/2000/svg";
@@ -711,7 +708,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
   let store = load();
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
 
-  let game = null;   // {puzzle, found:[], hintsLeft, hinted}
+  let game = null;   // {puzzle, found:[], bonus:[], order:[], hintsUsed, hinted, rot, elapsed}
   let size = 4;
   const LEVEL_NAMES = { easy: "Easy", medium: "Medium", hard: "Hard" };
   // Saved games, wins and best times are kept per size and level, e.g. "g4easy", "best5hard".
@@ -753,7 +750,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     const ws = p.words.map((w) => w.word);
     store[rk] = recent.concat([ws.filter((w) => w.length >= RECENT_MIN)]).slice(-RECENT_BOARDS);
     store[ak] = recentAll.concat([ws]).slice(-RECENT_ALL);
-    return { puzzle: p, found: [], bonus: [], order: [], hintsLeft: HINTS, hinted: null, elapsed: 0 };
+    return { puzzle: p, found: [], bonus: [], order: [], hintsUsed: 0, hinted: null, rot: 0, elapsed: 0 };
   }
   function ensureGame(N) {
     const g = store[key("g", N)];
@@ -762,6 +759,9 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     if (valid && g.found.length < g.puzzle.words.length) {
       g.bonus = (g.bonus || []).filter((w) => window.JotaWords.isWord(w));
       g.order = (g.order || g.found.slice()).filter((w) => g.found.includes(w) || g.bonus.includes(w)); g.elapsed = g.elapsed || 0;
+      // Hints used to be limited to 3 per board; older saves count down from 3.
+      if (g.hintsUsed == null) g.hintsUsed = "hintsLeft" in g ? Math.max(0, 3 - g.hintsLeft) : 0;
+      delete g.hintsLeft; g.rot = g.rot || 0; save();
       return g;
     }
     const fresh = newGame(N);
@@ -782,56 +782,104 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
   let vis = { nodes: new Set(), edges: new Set() };
 
   // ---------- rendering ----------
+  // The board can be turned in quarter turns (game.rot, clockwise). Words keep their cell numbers;
+  // only where each cell is drawn changes.
+  function cellOf(i, N, rot) {
+    let r = Math.floor(i / N), c = i % N;
+    for (let k = 0; k < rot; k++) [r, c] = [c, N - 1 - r];
+    return [r, c];
+  }
+  function indexAt(r, c, N, rot) {
+    for (let k = 0; k < rot; k++) [r, c] = [N - 1 - c, r];
+    return r * N + c;
+  }
   function buildBoard() {
     const N = game.puzzle.size, svg = $("board");
     svg.innerHTML = "";
     svg.setAttribute("viewBox", `0 0 ${N * 100} ${N * 100}`);
-    const xy = (i) => [(i % N) * 100 + 50, Math.floor(i / N) * 100 + 50];
+    const xy = (i) => { const [r, c] = cellOf(i, N, game.rot || 0); return [c * 100 + 50, r * 100 + 50]; };
+    const spin = document.createElementNS(SVGNS, "g");
     const edgeG = document.createElementNS(SVGNS, "g");
     const allEdges = new Set();
     game.puzzle.words.forEach((w) => w.path.forEach((i, k) => { if (k) allEdges.add(ek(w.path[k - 1], i)); }));
     const edgeEls = {};
     for (const e of allEdges) {
-      const [a, b] = e.split("-").map(Number), [x1, y1] = xy(a), [x2, y2] = xy(b);
       const l = document.createElementNS(SVGNS, "line");
       l.setAttribute("class", "edge");
-      l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
       edgeG.appendChild(l); edgeEls[e] = l;
     }
+    const hint = document.createElementNS(SVGNS, "polyline");
+    hint.id = "hintpath";
     const sel = document.createElementNS(SVGNS, "polyline");
     sel.id = "selpath";
     const nodeG = document.createElementNS(SVGNS, "g");
-    const nodeEls = [];
+    const nodeEls = [], circles = [], texts = [];
     game.puzzle.letters.forEach((ch, i) => {
-      const [x, y] = xy(i);
       const g = document.createElementNS(SVGNS, "g");
       g.setAttribute("class", "node");
       const c = document.createElementNS(SVGNS, "circle");
-      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 39);
+      c.setAttribute("r", 39);
       const t = document.createElementNS(SVGNS, "text");
-      t.setAttribute("x", x); t.setAttribute("y", y + 2); t.textContent = ch.toUpperCase();
-      g.append(c, t); nodeG.appendChild(g); nodeEls.push(g);
+      t.textContent = ch.toUpperCase();
+      g.append(c, t); nodeG.appendChild(g);
+      nodeEls.push(g); circles.push(c); texts.push(t);
     });
-    svg.append(edgeG, sel, nodeG);
-    els = { svg, edgeEls, nodeEls, sel, xy };
+    spin.append(edgeG, hint, sel, nodeG);
+    svg.appendChild(spin);
+    els = { svg, spin, edgeEls, nodeEls, circles, texts, hint, sel, xy };
+    place();
+  }
+  // Puts every circle, letter and line where the current rotation says.
+  function place() {
+    const { xy } = els;
+    for (const e in els.edgeEls) {
+      const [a, b] = e.split("-").map(Number), [x1, y1] = xy(a), [x2, y2] = xy(b), l = els.edgeEls[e];
+      l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+    }
+    els.circles.forEach((c, i) => { const [x, y] = xy(i); c.setAttribute("cx", x); c.setAttribute("cy", y); });
+    els.texts.forEach((t, i) => { const [x, y] = xy(i); t.setAttribute("x", x); t.setAttribute("y", y + 2); });
+  }
+
+  // Turns the whole web a quarter turn clockwise; the letters counter-turn so they stay upright.
+  function rotate() {
+    if (!els || busy) return;
+    busy = true; path = []; render(); setTrace("");
+    const N = game.puzzle.size, mid = N * 50, D = 480, start = performance.now();
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const centers = els.texts.map((_, i) => els.xy(i));
+    function frame(now) {
+      const t = still ? 1 : Math.min(1, (now - start) / D), a = 90 * ease(t);
+      // Shrink while turning so the corners never leave the board's square (smallest at 45°).
+      const r = (a * Math.PI) / 180, f = 1 / (Math.abs(Math.cos(r)) + Math.abs(Math.sin(r)));
+      els.spin.setAttribute("transform", `translate(${mid} ${mid}) rotate(${a}) scale(${f}) translate(${-mid} ${-mid})`);
+      els.texts.forEach((el, i) => el.setAttribute("transform", `rotate(${-a} ${centers[i][0]} ${centers[i][1] + 2})`));
+      if (t < 1) { requestAnimationFrame(frame); return; }
+      game.rot = ((game.rot || 0) + 1) % 4; save();
+      els.spin.removeAttribute("transform");
+      els.texts.forEach((el) => el.removeAttribute("transform"));
+      place(); render(); busy = false;
+    }
+    requestAnimationFrame(frame);
   }
 
   function render() {
     vis = visible();
     for (const e in els.edgeEls) els.edgeEls[e].classList.toggle("gone", !vis.edges.has(e));
-    const hintedPath = hintedWord() ? hintedWord().path.slice(0, 2) : [];
+    const hw = hintedWord(), hintedPath = hw ? hw.path : [];
+    els.hint.setAttribute("points", hintedPath.map((i) => els.xy(i).join(",")).join(" "));
     els.nodeEls.forEach((g, i) => {
       g.classList.toggle("gone", !vis.nodes.has(i));
       g.classList.toggle("sel", path.includes(i));
       g.classList.toggle("hinted", hintedPath.includes(i) && !path.includes(i));
+      g.classList.toggle("hint-start", hintedPath[0] === i && !path.includes(i));
     });
     els.sel.setAttribute("points", path.map((i) => els.xy(i).join(",")).join(" "));
     const total = game.puzzle.words.length, f = game.found.length, left = total - f;
     $("count").textContent = left === 1 ? "1 word left" : `${left} words left`;
     const nb = game.bonus.length;
     $("subcount").textContent = `${f} of ${total} found` + (nb ? ` · ${nb} bonus` : "");
-    $("hintCount").textContent = game.hintsLeft;
-    $("hintBtn").disabled = game.hintsLeft <= 0 || left === 0;
+    $("hintBtn").disabled = left === 0;
     $("sizeTag").textContent = `${game.puzzle.size}×${game.puzzle.size} ${LEVEL_NAMES[level]}`;
     if (path.length) setTrace(path.map((i) => game.puzzle.letters[i]).join("").toUpperCase());
     renderFound();
@@ -881,17 +929,19 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     if (!game.hinted) return null;
     return remaining().find((w) => w.word === game.hinted) || null;
   }
+  // Hints are unlimited. Each one outlines the whole path of a remaining word (one of the shortest few)
+  // until it is found; tapping again while one is showing just repeats it.
   function useHint() {
-    if (game.hintsLeft <= 0) return;
+    if (busy) return;
     let w = hintedWord();
     if (!w) {
       const rem = remaining().sort((a, b) => a.word.length - b.word.length);
       w = rem[Math.floor(Math.random() * Math.min(rem.length, 4))];
       if (!w) return;
-      game.hinted = w.word; game.hintsLeft--; save();
+      game.hinted = w.word; game.hintsUsed = (game.hintsUsed || 0) + 1; save();
     }
     path = []; render();
-    setTrace(`${w.word.length}-letter word starting ${w.word.slice(0, 2).toUpperCase()}…`, "hint");
+    setTrace(`Trace the outlined ${w.word.length}-letter word`, "hint");
   }
 
   // ---------- input ----------
@@ -904,7 +954,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     const N = game.puzzle.size;
     const c = Math.floor(p.x / 100), r = Math.floor(p.y / 100);
     if (c < 0 || r < 0 || c >= N || r >= N) return null;
-    const i = r * N + c, [x, y] = els.xy(i);
+    const i = indexAt(r, c, N, game.rot || 0), [x, y] = els.xy(i);
     if (Math.hypot(p.x - x, p.y - y) > radius) return null;
     return vis.nodes.has(i) ? i : null;
   }
@@ -1017,7 +1067,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     const record = !prev || t < prev;
     if (record) store[key("best")] = t;
     store.history = Array.isArray(store.history) ? store.history : [];
-    store.history.push({ at: Date.now(), size, level, ms: t, words: game.puzzle.words.length, bonus: game.bonus.length, hints: HINTS - game.hintsLeft });
+    store.history.push({ at: Date.now(), size, level, ms: t, words: game.puzzle.words.length, bonus: game.bonus.length, hints: game.hintsUsed || 0 });
     save();
     $("winTime").textContent = fmt(t);
     const bestEl = $("winBest");
@@ -1025,7 +1075,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     bestEl.classList.toggle("record", record);
     const times = store.history.filter((h) => h.size === size && h.level === level).map((h) => h.ms);
     $("winAvg").textContent = `Avg ${fmt(times.reduce((a, b) => a + b, 0) / times.length)}`;
-    const used = HINTS - game.hintsLeft;
+    const used = game.hintsUsed || 0;
     const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
     $("winText").textContent = [
       `${plural(game.puzzle.words.length, "word")} found`,
@@ -1057,28 +1107,13 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     }
   }
 
-  let restartArmed = null;
-  function restart() {
-    const btn = $("restartBtn");
-    if (!restartArmed) {
-      btn.classList.add("armed");
-      setTrace("Tap restart again to clear your progress", "hint");
-      restartArmed = setTimeout(() => { btn.classList.remove("armed"); restartArmed = null; }, 3000);
-      return;
-    }
-    clearTimeout(restartArmed); restartArmed = null; btn.classList.remove("armed");
-    stopTimer();
-    game.found = []; game.bonus = []; game.order = []; game.hinted = null; game.hintsLeft = HINTS; game.elapsed = 0; path = []; lastFound = null; save();
-    setTrace("Puzzle restarted", "hint"); render(); startTimer();
-  }
-
   document.querySelectorAll(".level-btn").forEach((b) => b.addEventListener("click", () => {
     level = b.dataset.level; store.level = level; save(); openHome();
   }));
   $("pick4").addEventListener("click", () => openGame(4));
   $("pick5").addEventListener("click", () => openGame(5));
   $("menuBtn").addEventListener("click", openHome);
-  $("restartBtn").addEventListener("click", restart);
+  $("rotateBtn").addEventListener("click", rotate);
   $("hintBtn").addEventListener("click", useHint);
   $("winHome").addEventListener("click", openHome);
   $("winNext").addEventListener("click", () => {
@@ -1381,20 +1416,6 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     game.hints = (game.hints || 0) + 1;
     save(); render();
     $("mwEntry").focus();
-  });
-
-  // ---------- give up (tap twice) ----------
-  let giveUpArmed = null;
-  $("mwGiveUp").addEventListener("click", () => {
-    if (!game || game.done) return;
-    if (!giveUpArmed) {
-      $("mwGiveUp").classList.add("armed");
-      message("Tap the flag again to give up", "hint");
-      giveUpArmed = setTimeout(() => { $("mwGiveUp").classList.remove("armed"); giveUpArmed = null; }, 3000);
-      return;
-    }
-    clearTimeout(giveUpArmed); giveUpArmed = null; $("mwGiveUp").classList.remove("armed");
-    finish(false);
   });
 
   // ---------- screens ----------

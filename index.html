@@ -73,6 +73,17 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 .brand { display: flex; flex-direction: column; gap: 2px; }
 .brand h1 { margin: 0; font-size: 2.6rem; line-height: 1; font-weight: 800; letter-spacing: -0.01em; }
 .brand h1 span { color: var(--accent); }
+.brand-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+.brand-row h1 { flex: none; }
+@media (max-width: 359px) { .brand-row h1 { font-size: 1.9rem; } .try-pill { font-size: 0.82rem; padding: 7px 10px; } }
+/* "Try Phrazy" pill: jumps down to the newest game */
+.try-pill {
+  flex: 0 1 auto; min-width: 0; border-radius: 999px; padding: 8px 12px; white-space: nowrap;
+  background: var(--q3); color: var(--q-ink); font-weight: 800; font-size: 0.9rem; line-height: 1;
+}
+.try-pill:active { transform: scale(0.96); }
+.game-card.spot { animation: spot 1.4s ease-out; }
+@keyframes spot { 0%, 30% { box-shadow: 0 0 0 3px var(--q3); } 100% { box-shadow: 0 0 0 3px transparent; } }
 .brand p { margin: 0; color: var(--muted); font-size: 1.05rem; }
 .game-card { position: relative; background: var(--surface); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
 .card-stats { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--muted); }
@@ -321,8 +332,9 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 </head>
 <body>
 <section class="screen home" id="home">
-  <div class="brand">
+  <div class="brand brand-row">
     <h1>Jota <span>Games</span></h1>
+    <button class="try-pill" id="tryPz" type="button">Try Phrazy</button>
   </div>
   <article class="game-card">
     <header>
@@ -376,7 +388,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <button class="card-stats" id="qtStatsBtn" type="button" aria-label="Quads stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="qtPlay" type="button"><b>Play</b><small id="qtProg"></small></button>
   </article>
-  <article class="game-card">
+  <article class="game-card" id="pzCard">
     <header>
       <svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
         <g font-family="var(--font)" font-weight="800" font-size="20" text-anchor="middle" dominant-baseline="central" fill="var(--q-ink)">
@@ -392,7 +404,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <button class="card-stats" id="pzStatsBtn" type="button" aria-label="Phrazy stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="pzPlay" type="button"><b>Play</b><small id="pzProg"></small></button>
   </article>
-  <p class="version">Version Dec 6, 9:52 PM</p>
+  <p class="version">Version Dec 6, 9:57 PM</p>
 </section>
 
 <section class="screen" id="game" hidden>
@@ -2099,6 +2111,11 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
   $("pzNext").addEventListener("click", open);
   $("pzClose").addEventListener("click", () => ($("pzSheet").hidden = true));
   $("pzStatsBtn").addEventListener("click", showStats);
+  $("tryPz").addEventListener("click", () => {
+    const card = $("pzCard");
+    card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    card.classList.remove("spot"); void card.offsetWidth; card.classList.add("spot");
+  });
 })();
 </script>
 <div class="update-bar" id="updateBar" hidden>

@@ -1618,10 +1618,19 @@ __GEN__
   const bucketOf = (n) => BUCKETS.findIndex(([a, b]) => n >= a && n <= b);
   const RANK = { x: 0, p: 1, y: 2, g: 3 };
   const KEYS = ["qwertyuiop", "asdfghjkl", "+zxcvbnm-"];
-  // Words a guess may use: the shared dictionary plus plurals and -s verb forms of its words, and A / I.
-  const ONE = new Set(["a", "i"]);
-  const IRREG = new Set("men women children feet teeth mice geese people oxen dice lives wives knives leaves wolves halves loaves thieves shelves calves selves elves".split(" "));
-  const okWord = (w) => ONE.has(w) || IRREG.has(w) || W.isWord(w) || W.isShort(w) || W.isPlural(w);
+  // Words a guess may use: any length and any form. The shared dictionary and short words, plus every other
+  // form of a dictionary word (plurals, -s verbs, ...) that the other games leave out. Profanity stays out.
+  const ONE = new Set(["a", "i", "o"]);
+  let extra = null;
+  function extraWords() {
+    if (extra) return extra;
+    extra = new Set();
+    let prev = "";
+    for (const m of "__PZEXTRA__".matchAll(/(\d)([a-z]*)/g)) { prev = prev.slice(0, +m[1]) + m[2]; extra.add(prev); }
+    return extra;
+  }
+  // The -s rule catches plurals of the few words the dictionary has no forms for (e.g. DETAILS).
+  const okWord = (w) => ONE.has(w) || W.isWord(w) || W.isShort(w) || extraWords().has(w) || W.isPlural(w);
 
   function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
   const store = load();
@@ -1865,7 +1874,7 @@ __GEN__
   function open() {
     if (!startGame()) { $("pzProg").textContent = "All phrases played\nMore coming soon"; return; }
     busy = false; fresh = -1;
-    W.warm();
+    W.warm(); extraWords();
     document.querySelectorAll(".screen").forEach((el) => (el.hidden = el.id !== "phrazy"));
     $("pzSheet").hidden = true;
     render(); showTime(); startTimer();

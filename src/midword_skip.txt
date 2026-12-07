@@ -4335,6 +4335,7 @@ draining
 dramatized
 dramatizing
 draped
+draping
 dratted
 drawled
 drawling
@@ -11844,6 +11845,7 @@ scrambling
 scrammed
 scramming
 scraped
+scraping
 scrapped
 scrapping
 scratched
@@ -12508,6 +12510,7 @@ snagged
 snagging
 snailed
 snailing
+snaked
 snaking
 snapped
 snapping

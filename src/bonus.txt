@@ -3211,6 +3211,7 @@ appositive
 appraisable
 appraise
 appraised
+appraisement
 appraiser
 appraising
 appraisingly
@@ -3604,6 +3605,7 @@ arsenical
 arsenide
 arsenious
 arsenite
+arsenopyrite
 arsine
 arsing
 arsis
@@ -15719,6 +15721,7 @@ debarred
 debarring
 debase
 debased
+debasement
 debaser
 debasest
 debasing
@@ -18238,6 +18241,7 @@ disencumbering
 disendow
 disenfranchise
 disenfranchised
+disenfranchisement
 disenfranchising
 disengage
 disengaged
@@ -19442,6 +19446,7 @@ drape
 draped
 draper
 drapery
+draping
 drastically
 drat
 dratted
@@ -25324,6 +25329,7 @@ franchisability
 franchisable
 franchised
 franchisee
+franchisement
 franchiser
 franchising
 francium
@@ -32625,6 +32631,7 @@ influent
 influentially
 influenza
 influx
+info
 infomercial
 inform
 informal
@@ -56505,6 +56512,7 @@ scraper
 scraperboard
 scrapheap
 scrapie
+scraping
 scrapped
 scrapper
 scrappier
@@ -59145,6 +59153,7 @@ snailfish
 snailing
 snakebird
 snakebite
+snaked
 snakelike
 snakemouth
 snakeroot

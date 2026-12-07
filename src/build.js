@@ -21,6 +21,14 @@ for (const w of read("bonus.txt").split(/\s+/).filter(Boolean)) {
   packed += k + w.slice(k);
   prev = w;
 }
+// Phrazy also accepts every other form of a dictionary word (plurals, -s verbs, ...): front-coded the same way.
+let pzPrev = "", pzPacked = "";
+for (const w of read("phrazy_extra.txt").split(/\s+/).filter(Boolean)) {
+  let k = 0;
+  while (k < 9 && k < pzPrev.length && pzPrev[k] === w[k]) k++;
+  pzPacked += k + w.slice(k);
+  pzPrev = w;
+}
 // Midword accepts root words only: a bit per word of the sorted full list (dictionary + short words), 1 = accepted.
 const shortWords = read("short.txt").split(/\s+/).filter(Boolean);
 const skip = new Set(read("midword_skip.txt").split(/\s+/).filter(Boolean));
@@ -32,6 +40,7 @@ const app = read("app.src.html")
   .replace('"__DICT__"', () => JSON.stringify(packed))
   .replace('"__QUADS__"', () => JSON.stringify(JSON.parse(read("quads.json")).map((p) => ({ id: p.id, groups: p.groups.map(({ level, name, members }) => ({ level, name, members })).sort((a, b) => a.level - b.level) }))))
   .replace('"__PHRAZY__"', () => JSON.stringify(JSON.parse(read("phrazy.json")).sort((a, b) => a.id - b.id).map((p) => p.phrase)))
+  .replace('"__PZEXTRA__"', () => JSON.stringify(pzPacked))
   .replace('"__SHORT__"', () => JSON.stringify(shortWords.join(" ")))
   .replace('"__MIDBITS__"', () => JSON.stringify(bits.toString("base64")))
   .replace("__GEN__", () => gen)

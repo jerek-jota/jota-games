@@ -1898,6 +1898,8 @@ __GEN__
     if (h.length) lines.push(`${h.length} solved`, `Avg ${(h.reduce((t, x) => t + x.guesses, 0) / h.length).toFixed(1)} guesses`);
     lines.push(nextId() || (g && !g.done) ? `${playedIds().size}/${PHRASES.length} played` : "All phrases played");
     $("pzProg").textContent = lines.join("\n");
+    // The "Try Phrazy" pill is only for players who haven't finished a Phrazy game yet.
+    $("tryPz").hidden = h.length > 0;
   }
   buildKeys();
   $("pzKeys").addEventListener("click", (e) => {

@@ -404,7 +404,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <button class="card-stats" id="pzStatsBtn" type="button" aria-label="Phrazy stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="pzPlay" type="button"><b>Play</b><small id="pzProg"></small></button>
   </article>
-  <p class="version">Version Dec 6, 9:57 PM</p>
+  <p class="version">Version Dec 6, 10:00 PM</p>
 </section>
 
 <section class="screen" id="game" hidden>
@@ -2089,6 +2089,8 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     if (h.length) lines.push(`${h.length} solved`, `Avg ${(h.reduce((t, x) => t + x.guesses, 0) / h.length).toFixed(1)} guesses`);
     lines.push(nextId() || (g && !g.done) ? `${playedIds().size}/${PHRASES.length} played` : "All phrases played");
     $("pzProg").textContent = lines.join("\n");
+    // The "Try Phrazy" pill is only for players who haven't finished a Phrazy game yet.
+    $("tryPz").hidden = h.length > 0;
   }
   buildKeys();
   $("pzKeys").addEventListener("click", (e) => {

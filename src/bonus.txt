@@ -34335,6 +34335,7 @@ jazzmen
 jazzy
 jealously
 jealousness
+jean
 jeans
 jebel
 jeep
@@ -36191,6 +36192,7 @@ lentigo
 lentil
 lentissimo
 lento
+leone
 leonine
 leopardess
 leotard
@@ -36695,6 +36697,7 @@ liquidness
 liquored
 liquoring
 liquorish
+lira
 lire
 liriodendron
 liripipe
@@ -42060,6 +42063,7 @@ nodose
 nodular
 nodule
 nodus
+noel
 noesis
 noetic
 noggin
@@ -66456,6 +66460,7 @@ truing
 truism
 truistic
 trull
+trump
 trumped
 trumpery
 trumpeted

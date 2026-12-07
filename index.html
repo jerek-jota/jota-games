@@ -302,7 +302,8 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
   background: transparent; border: 2px solid var(--tile);
 }
 .pz-t.filled { border-color: var(--muted); }
-.pz-t.cur { border-color: var(--accent); }
+.pz-t.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.pz-block.input .pz-t[data-i] { cursor: pointer; }
 .pz-t.hint { border-color: var(--good); color: var(--good); }
 .pz-t.g, .pz-t.y, .pz-t.p, .pz-t.x { border: 0; animation: pzFlip 0.4s ease-out both; }
 .pz-t.g { background: var(--good); color: var(--q-ink); }
@@ -410,7 +411,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <button class="card-stats" id="pzStatsBtn" type="button" aria-label="Phrazy stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="pzPlay" type="button"><b>Play</b><small id="pzProg"></small></button>
   </article>
-  <p class="version">Version Dec 6, 10:23 PM</p>
+  <p class="version">Version Dec 6, 10:34 PM</p>
   <button class="try-float" id="tryPz" type="button" hidden>
     <span><small>NEW GAME</small>Try Phrazy</span>
   </button>
@@ -1879,6 +1880,12 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
   const nextId = () => { const done = playedIds(); for (let i = 1; i <= PHRASES.length; i++) if (!done.has(i)) return i; return null; };
 
   let game = null, words = [], flat = "", typed = [], busy = false, fresh = -1;
+  // cursor: the box the next letter goes into (tap any box to move it); -1 when every box is filled
+  let cursor = 0;
+  const free = (i) => i >= 0 && i < flat.length && !game.revealed.includes(i);
+  const nextFree = (i) => { for (let j = Math.max(0, i); j < flat.length; j++) if (free(j)) return j; return -1; };
+  const prevFree = (i) => { for (let j = Math.min(flat.length - 1, i); j >= 0; j--) if (free(j)) return j; return -1; };
+  const firstEmpty = () => typed.findIndex((ch, j) => !ch && free(j));
 
   function startGame() {
     const g = store.game;
@@ -1894,7 +1901,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     resetTyped();
     return true;
   }
-  function resetTyped() { typed = [...flat].map((ch, i) => (game.revealed.includes(i) ? ch : "")); }
+  function resetTyped() { typed = [...flat].map((ch, i) => (game.revealed.includes(i) ? ch : "")); cursor = nextFree(0); }
 
   // ---------- scoring ----------
   function score(guess) {
@@ -1934,7 +1941,6 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     const b = document.createElement("div");
     b.className = "pz-block" + (cls ? " " + cls : "");
     let k = 0;
-    const cur = typed.findIndex((ch, i) => !ch && !game.revealed.includes(i));
     words.forEach((w) => {
       const wd = document.createElement("div"); wd.className = "pz-word";
       for (let j = 0; j < w.length; j++, k++) {
@@ -1943,8 +1949,11 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
         t.textContent = letters[k] || "";
         if (marks) { t.classList.add(marks[k]); if (cls === "new") t.style.animationDelay = (k * 0.05) + "s"; }
         else if (game.revealed.includes(k)) t.classList.add("hint");
-        else if (letters[k]) t.classList.add("filled");
-        else if (k === cur) t.classList.add("cur");
+        else {
+          t.dataset.i = k;
+          if (letters[k]) t.classList.add("filled");
+          if (k === cursor) t.classList.add("cur");
+        }
         wd.appendChild(t);
       }
       b.appendChild(wd);
@@ -1974,7 +1983,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
       const cls = i === fresh ? "new" : "old";
       board.appendChild(block(g, marks, cls));
     });
-    if (!game.done) board.appendChild(block(typed, null, ""));
+    if (!game.done) board.appendChild(block(typed, null, "input"));
     fresh = -1;
     board.scrollTop = board.scrollHeight;
     // keyboard colors: the best result each letter has had
@@ -2018,12 +2027,20 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     if (!game || game.done || busy) return;
     if (k === "enter") return submit();
     if (k === "del") {
-      for (let i = typed.length - 1; i >= 0; i--) if (typed[i] && !game.revealed.includes(i)) { typed[i] = ""; break; }
+      // Clear the box under the cursor; if it is already empty, step back and clear the one before.
+      if (cursor >= 0 && typed[cursor]) typed[cursor] = "";
+      else { const p = prevFree((cursor < 0 ? flat.length : cursor) - 1); if (p >= 0) { typed[p] = ""; cursor = p; } }
       return render();
     }
-    const i = typed.findIndex((ch, j) => !ch && !game.revealed.includes(j));
-    if (i < 0) return;
-    typed[i] = k;
+    if (k === "left") { const p = prevFree((cursor < 0 ? flat.length : cursor) - 1); if (p >= 0) cursor = p; return render(); }
+    if (k === "right") { const n = nextFree((cursor < 0 ? flat.length : cursor) + 1); if (n >= 0) cursor = n; return render(); }
+    if (cursor < 0) cursor = firstEmpty();
+    if (cursor < 0) return;
+    typed[cursor] = k;
+    // Move on to the next box; at the end, jump back to any box still empty.
+    let n = nextFree(cursor + 1);
+    if (n < 0) n = firstEmpty();
+    cursor = n;
     render();
   }
   function submit() {
@@ -2057,6 +2074,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     const i = spots[Math.floor(Math.random() * spots.length)];
     game.revealed.push(i); game.hints = (game.hints || 0) + 1;
     typed[i] = flat[i];
+    if (cursor === i) cursor = nextFree(i + 1) >= 0 ? nextFree(i + 1) : firstEmpty();
     save(); render();
   }
 
@@ -2133,6 +2151,12 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     $("tryPz").hidden = !promo; $("home").classList.toggle("promo", promo);
   }
   buildKeys();
+  // Tap a box of the guess being typed to move the cursor there.
+  $("pzBoard").addEventListener("click", (e) => {
+    const t = e.target.closest(".pz-block.input .pz-t[data-i]");
+    if (!t || !game || game.done || busy) return;
+    cursor = +t.dataset.i; render();
+  });
   $("pzKeys").addEventListener("click", (e) => {
     const k = e.target.closest(".pz-k");
     if (k) press(k.dataset.act || k.dataset.k);
@@ -2141,6 +2165,8 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     if ($("phrazy").hidden || !$("pzSheet").hidden || !$("pzHelpSheet").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "Enter") { e.preventDefault(); press("enter"); }
     else if (e.key === "Backspace") { e.preventDefault(); press("del"); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); press("left"); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); press("right"); }
     else if (/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase());
   });
   addEventListener("resize", () => { if (!$("phrazy").hidden && game) render(); });

@@ -119,6 +119,8 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 }
 .timer { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: center; }
 .timer.paused { color: var(--muted); }
+.timer.pen { animation: penflash 1.1s ease-out; }
+@keyframes penflash { 0%, 35% { color: var(--bad); transform: scale(1.2); } }
 .toolbar .size-tag { min-width: 3.4rem; }
 .size-tag { font-size: 1rem; color: var(--muted); font-weight: 600; padding-left: 4px; }
 .status { text-align: center; flex: none; display: flex; flex-direction: column; gap: 0; padding-top: 4px; }
@@ -599,6 +601,11 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 /* ===== Shared word lists (built in, works offline) =====
    list:  everyday words used as puzzle answers, easiest first (4–12 letters, no plurals, with -ing/-ed forms)
    bonus: every other dictionary word (4–12 letters, no plurals) accepted as a bonus find */
+/* Every hint adds this much to the clock, in every game that has hints. Stored game times include it. */
+window.JOTA_HINT_MS = 60000;
+// Saved games from before the penalty: add it to their times once (raw keeps the time without it).
+window.jotaPenalize = (list) => { let changed = false; for (const h of list || []) if (!h.pen) { h.raw = h.ms; h.ms = h.ms + (h.hints || 0) * window.JOTA_HINT_MS; h.pen = true; changed = true; } return changed; };
+window.jotaFlash = (el) => { el.classList.remove("pen"); void el.offsetWidth; el.classList.add("pen"); };
 window.JotaWords = (function () {
   const list = "__WORDS__".split(" ");
   const set = new Set(list);
@@ -669,6 +676,18 @@ __GEN__
   }
   let level = LEVEL_NAMES[store.level] ? store.level : "medium";
   const key = (k, N = size, lv = level) => k + N + lv;
+  // Hint penalty (Dec 2026): saved solves get +1:00 per hint, and each best time is recomputed from them.
+  // A best from before solves were recorded is kept, unless it matches a solve that used hints.
+  if (window.jotaPenalize(store.history)) {
+    for (const N of [4, 5]) for (const lv of Object.keys(LEVEL_NAMES)) {
+      const hist = store.history.filter((h) => h.size === N && h.level === lv);
+      if (!hist.length) continue;
+      const cands = hist.map((h) => h.ms), old = store[key("best", N, lv)];
+      if (old && !hist.some((h) => h.hints && h.raw === old)) cands.push(old);
+      store[key("best", N, lv)] = Math.min(...cands);
+    }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
   let path = [];
   let els = null;    // svg element refs
   let busy = false;
@@ -889,7 +908,10 @@ __GEN__
       const rem = remaining().sort((a, b) => a.word.length - b.word.length);
       w = rem[Math.floor(Math.random() * Math.min(rem.length, 4))];
       if (!w) return;
-      game.hinted = w.word; game.hintsUsed = (game.hintsUsed || 0) + 1; save();
+      game.hinted = w.word; game.hintsUsed = (game.hintsUsed || 0) + 1;
+      game.elapsed += window.JOTA_HINT_MS; save(); showTime(); window.jotaFlash($("timer"));
+      path = []; render();
+      return setTrace(`+1:00 · Trace the outlined ${w.word.length}-letter word`, "hint");
     }
     path = []; render();
     setTrace(`Trace the outlined ${w.word.length}-letter word`, "hint");
@@ -1018,7 +1040,7 @@ __GEN__
     const record = !prev || t < prev;
     if (record) store[key("best")] = t;
     store.history = Array.isArray(store.history) ? store.history : [];
-    store.history.push({ at: Date.now(), size, level, ms: t, words: game.puzzle.words.length, bonus: game.bonus.length, hints: game.hintsUsed || 0 });
+    store.history.push({ at: Date.now(), size, level, ms: t, raw: Math.max(0, t - (game.hintsUsed || 0) * window.JOTA_HINT_MS), pen: true, words: game.puzzle.words.length, bonus: game.bonus.length, hints: game.hintsUsed || 0 });
     save();
     $("winTime").textContent = fmt(t);
     const bestEl = $("winBest");
@@ -1031,7 +1053,7 @@ __GEN__
     $("winText").textContent = [
       `${plural(game.puzzle.words.length, "word")} found`,
       `${plural(game.bonus.length, "bonus word")} found`,
-      `${plural(used, "hint")} used`,
+      `${plural(used, "hint")} used` + (used ? ` (+${fmt(used * window.JOTA_HINT_MS)})` : ""),
     ].join("\n");
     $("winSheet").hidden = false;
   }
@@ -1152,6 +1174,14 @@ __GEN__
   // Every finished game, oldest first, kept regardless of how the stats are displayed:
   // { at: finish time (ms since 1970), word, guesses: exact count, won, gaveUp, ms: time taken, hints }
   store.stats.history = store.stats.history || [];
+  // Hint penalty (Dec 2026): +1:00 per hint on every saved game; the best time is recomputed from them.
+  if (window.jotaPenalize(store.stats.history)) {
+    const st = store.stats, wins = st.history.filter((h) => h.won);
+    const cands = wins.map((h) => h.ms);
+    if (st.bestTime !== null && !wins.some((h) => h.hints && h.raw === st.bestTime)) cands.push(st.bestTime);
+    st.bestTime = cands.length ? Math.min(...cands) : null;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
   const bucketCounts = () => BUCKETS.map(([a, b]) => Object.entries(store.stats.counts).reduce((t, [n, v]) => (+n >= a && +n <= b ? t + v : t), 0));
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
 
@@ -1289,7 +1319,7 @@ __GEN__
       if (st.best === null || n < st.best) { st.best = n; record = true; }
       if (st.bestTime === null || game.elapsed < st.bestTime) st.bestTime = game.elapsed;
     } else st.gaveUp++;
-    st.history.push({ at: Date.now(), word: game.secret, guesses: n, won, gaveUp: !won, ms: Math.round(game.elapsed), hints: game.hints || 0 });
+    st.history.push({ at: Date.now(), word: game.secret, guesses: n, won, gaveUp: !won, ms: Math.round(game.elapsed), raw: Math.max(0, Math.round(game.elapsed) - (game.hints || 0) * window.JOTA_HINT_MS), pen: true, hints: game.hints || 0 });
     save(); render();
     showResult(won, record);
   }
@@ -1298,7 +1328,7 @@ __GEN__
     const n = game.guesses.length;
     $("mwResultTitle").textContent = won ? (record ? "New best!" : "Got it!") : "The word was";
     $("mwSecret").textContent = game.secret; $("mwSecret").hidden = false;
-    const h = game.hints || 0, hintText = h ? ` · ${h} hint${h > 1 ? "s" : ""}` : "";
+    const h = game.hints || 0, hintText = h ? ` · ${h} hint${h > 1 ? "s" : ""} (+${fmt(h * window.JOTA_HINT_MS)})` : "";
     $("mwResultText").textContent = (won ? `${n} guess${n > 1 ? "es" : ""} · ${fmt(game.elapsed)}` : `You made ${n} guess${n === 1 ? "" : "es"}`) + hintText;
     $("mwResultText").hidden = false;
     $("mwRow").hidden = false; $("mwCloseRow").hidden = true;
@@ -1366,7 +1396,9 @@ __GEN__
     if (known.length >= game.secret.length - 1) return message("No more hints for this word", "hint");
     game.hintLetters = known.length + 1;
     game.hints = (game.hints || 0) + 1;
-    save(); render();
+    game.elapsed += window.JOTA_HINT_MS;
+    save(); render(); showTime(); window.jotaFlash($("mwTimer"));
+    message("+1:00 for the hint", "hint");
     $("mwEntry").focus();
   });
 
@@ -1685,6 +1717,7 @@ __GEN__
   // Every solved phrase, oldest first: { at, id, phrase, guesses: exact count, ms, hints }
   store.history = store.history || [];
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
+  if (window.jotaPenalize(store.history)) save();   // +1:00 per hint on solves saved before the penalty
   const playedIds = () => new Set(store.history.map((h) => h.id));
   const nextId = () => { const done = playedIds(); for (let i = 1; i <= PHRASES.length; i++) if (!done.has(i)) return i; return null; };
 
@@ -1882,6 +1915,7 @@ __GEN__
     if (!spots.length) return;
     const i = spots[Math.floor(Math.random() * spots.length)];
     game.revealed.push(i); game.hints = (game.hints || 0) + 1;
+    game.elapsed += window.JOTA_HINT_MS; showTime(); window.jotaFlash($("pzTimer")); message("+1:00 for the hint");
     typed[i] = flat[i];
     if (cursor === i) cursor = nextFree(i + 1) >= 0 ? nextFree(i + 1) : firstEmpty();
     save(); render();
@@ -1890,7 +1924,7 @@ __GEN__
   function finish() {
     const n = game.guesses.length, ms = Math.round(game.elapsed);
     const prevBest = store.history.length ? Math.min(...store.history.map((h) => h.guesses)) : Infinity;
-    store.history.push({ at: Date.now(), id: game.id, phrase: game.phrase, guesses: n, ms, hints: game.hints || 0 });
+    store.history.push({ at: Date.now(), id: game.id, phrase: game.phrase, guesses: n, ms, raw: Math.max(0, ms - (game.hints || 0) * window.JOTA_HINT_MS), pen: true, hints: game.hints || 0 });
     save();
     showResult(n < prevBest && store.history.length > 1);
   }
@@ -1898,7 +1932,7 @@ __GEN__
     const n = game.guesses.length, h = game.hints || 0;
     $("pzResultTitle").textContent = record ? "New best!" : "Got it!";
     $("pzPhrase").textContent = game.phrase; $("pzPhrase").hidden = false;
-    $("pzResultText").textContent = `${n} guess${n === 1 ? "" : "es"} · ${fmt(game.elapsed)}` + (h ? ` · ${h} hint${h > 1 ? "s" : ""}` : "");
+    $("pzResultText").textContent = `${n} guess${n === 1 ? "" : "es"} · ${fmt(game.elapsed)}` + (h ? ` · ${h} hint${h > 1 ? "s" : ""} (+${fmt(h * window.JOTA_HINT_MS)})` : "");
     $("pzResultText").hidden = false;
     $("pzRow").hidden = false; $("pzCloseRow").hidden = true;
     $("pzNext").hidden = !nextId();

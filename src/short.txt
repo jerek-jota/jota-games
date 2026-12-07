@@ -44,6 +44,7 @@ are
 ark
 arm
 art
+as
 ash
 ask
 asp

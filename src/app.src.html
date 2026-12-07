@@ -259,6 +259,45 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 .qt-actions .btn[disabled] { opacity: 0.4; }
 .qt-grid-summary { display: grid; grid-template-columns: repeat(4, 18px); gap: 4px; justify-content: center; }
 .qt-grid-summary i { width: 18px; height: 18px; border-radius: 4px; }
+/* Phrazy */
+#phrazy { gap: 0; container-type: inline-size; }
+.pz-board { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 0 12px; scrollbar-width: none; }
+.pz-board::-webkit-scrollbar { display: none; }
+.pz-block { display: flex; flex-wrap: wrap; justify-content: center; column-gap: calc(var(--t) * 0.45); row-gap: 5px; }
+.pz-word { display: flex; gap: 4px; }
+.pz-t {
+  width: var(--t); height: var(--t); box-sizing: border-box; border-radius: 8px; display: grid; place-items: center;
+  font-weight: 800; font-size: calc(var(--t) * 0.56); line-height: 1; text-transform: uppercase; color: var(--ink);
+  background: transparent; border: 2px solid var(--tile);
+}
+.pz-t.filled { border-color: var(--muted); }
+.pz-t.cur { border-color: var(--accent); }
+.pz-t.hint { border-color: var(--good); color: var(--good); }
+.pz-t.g, .pz-t.y, .pz-t.p, .pz-t.x { border: 0; animation: pzFlip 0.4s ease-out both; }
+.pz-t.g { background: var(--good); color: var(--q-ink); }
+.pz-t.y { background: var(--q0); color: var(--q-ink); }
+.pz-t.p { background: var(--q3); color: var(--q-ink); }
+.pz-t.x { background: var(--tile); color: var(--muted); }
+.pz-block.old .pz-t { animation: none; }
+.pz-block.won .pz-t { animation: hop 0.5s ease-in-out both; }
+.pz-block.shake { animation: shake 0.35s; }
+@keyframes pzFlip { from { transform: rotateX(90deg); } }
+.pz-keys { flex: none; display: flex; flex-direction: column; gap: 6px; padding-top: 8px; }
+.pz-krow { display: flex; gap: 5px; justify-content: center; }
+.pz-k {
+  flex: 1 1 0; min-width: 0; max-width: 44px; height: 54px; border-radius: 8px; background: var(--tile); color: var(--ink);
+  font-weight: 700; font-size: 1.15rem; text-transform: uppercase; display: grid; place-items: center;
+}
+.pz-k.wide { flex: 1.6 1 0; max-width: 70px; font-size: 0.8rem; letter-spacing: 0.04em; }
+.pz-k svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pz-k:active { transform: scale(0.94); }
+.pz-k.g { background: var(--good); color: var(--q-ink); }
+.pz-k.y { background: var(--q0); color: var(--q-ink); }
+.pz-k.p { background: var(--q3); color: var(--q-ink); }
+.pz-k.x { background: color-mix(in srgb, var(--tile) 35%, var(--bg)); color: var(--muted); }
+.pz-phrase { font-size: 1.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); line-height: 1.15; }
+.pz-legend { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.85rem; font-weight: 600; padding: 2px 0 4px; }
+.pz-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 
@@ -317,6 +356,22 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     </header>
     <button class="card-stats" id="qtStatsBtn" type="button" aria-label="Quads stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="qtPlay" type="button"><b>Play</b><small id="qtProg"></small></button>
+  </article>
+  <article class="game-card">
+    <header>
+      <svg class="mini" viewBox="0 0 100 100" aria-hidden="true">
+        <g font-family="var(--font)" font-weight="800" font-size="20" text-anchor="middle" dominant-baseline="central" fill="var(--q-ink)">
+          <rect x="4" y="14" width="28" height="28" rx="6" fill="var(--good)"/><text x="18" y="29">P</text>
+          <rect x="36" y="14" width="28" height="28" rx="6" fill="var(--q0)"/><text x="50" y="29">H</text>
+          <rect x="68" y="14" width="28" height="28" rx="6" fill="var(--q3)"/><text x="82" y="29">R</text>
+          <rect x="20" y="58" width="28" height="28" rx="6" fill="var(--tile)"/><text x="34" y="73" fill="var(--ink)">A</text>
+          <rect x="52" y="58" width="28" height="28" rx="6" fill="var(--good)"/><text x="66" y="73">Z</text>
+        </g>
+      </svg>
+      <h2>Phrazy</h2>
+    </header>
+    <button class="card-stats" id="pzStatsBtn" type="button" aria-label="Phrazy stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
+    <button class="size-btn" id="pzPlay" type="button"><b>Play</b><small id="pzProg"></small></button>
   </article>
   <p class="version">Version __BUILD__</p>
 </section>
@@ -432,6 +487,43 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
   </div>
 </div>
 
+<section class="screen" id="phrazy" hidden>
+  <div class="toolbar">
+    <button class="icon-btn" id="pzMenu" type="button" aria-label="Back to games">
+      <svg viewBox="0 0 32 32"><path d="M6 9h20M6 16h20M6 23h20"/></svg>
+    </button>
+    <span class="size-tag">Phrazy</span>
+    <span class="spacer"></span>
+    <span class="timer" id="pzTimer" aria-label="Time">0:00</span>
+    <span class="spacer"></span>
+    <span class="size-tag qt-num" id="pzNum"></span>
+    <button class="icon-btn" id="pzHint" type="button" aria-label="Reveal a letter">
+      <svg viewBox="0 0 32 32"><path d="M12 22c0-3-4-5-4-10a8 8 0 0 1 16 0c0 5-4 7-4 10z"/><path d="M12.5 26h7M14 29.5h4"/></svg>
+    </button>
+  </div>
+  <div class="pz-legend" id="pzLegend"><span><i style="background: var(--good)"></i>Right spot</span><span><i style="background: var(--q0)"></i>In this word</span><span><i style="background: var(--q3)"></i>In another word</span></div>
+  <div class="pz-board" id="pzBoard"></div>
+  <div class="qt-toast" id="pzMsg" role="status" aria-live="polite"></div>
+  <div class="pz-keys" id="pzKeys"></div>
+</section>
+
+<div class="sheet-back" id="pzSheet" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="pzResultTitle">
+    <h3 id="pzResultTitle">Got it!</h3>
+    <div class="pz-phrase" id="pzPhrase">PHRASE</div>
+    <p id="pzResultText">5 guesses · 2:05</p>
+    <div class="hist" id="pzHist"></div>
+    <div class="mw-stats" id="pzStats"></div>
+    <div class="row" id="pzRow">
+      <button class="btn" id="pzHome" type="button">All games</button>
+      <button class="btn primary" id="pzNext" type="button">Next phrase</button>
+    </div>
+    <div class="row one" id="pzCloseRow" hidden>
+      <button class="btn primary" id="pzClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
 <div class="sheet-back" id="lwStatsSheet" hidden>
   <div class="sheet" role="dialog" aria-labelledby="lwStatsTitle">
     <h3 id="lwStatsTitle">Letterweb stats</h3>
@@ -483,8 +575,10 @@ window.JotaWords = (function () {
     isPlural: (w) => {
       w = w.toLowerCase();
       if (!/[^su]s$/.test(w)) return false;
-      const sing = /ies$/.test(w) ? w.slice(0, -3) + "y" : /(s|x|z|ch|sh)es$/.test(w) ? w.slice(0, -2) : w.slice(0, -1);
-      return dictionary().has(sing) || short.has(sing);
+      const sing = [w.slice(0, -1)];
+      if (/es$/.test(w)) sing.push(w.slice(0, -2));
+      if (/ies$/.test(w)) sing.push(w.slice(0, -3) + "y");
+      return sing.some((x) => dictionary().has(x) || short.has(x));
     },
     // Every known word in alphabetical order (built on first use).
     sorted: () => sorted || (sorted = [...new Set([...dictionary(), ...short])].sort()),
@@ -903,6 +997,7 @@ __GEN__
     stopTimer();
     $("midword").hidden = true; $("mwSheet").hidden = true;
     $("quads").hidden = true; $("qtSheet").hidden = true;
+    $("phrazy").hidden = true; $("pzSheet").hidden = true;
     (window.JotaHomeHooks || []).forEach((f) => f());
     $("game").hidden = true; $("winSheet").hidden = true; $("home").hidden = false;
     document.querySelectorAll(".level-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === level)));
@@ -1508,5 +1603,301 @@ __GEN__
   $("qtNext").addEventListener("click", open);
   $("qtStatsBtn").addEventListener("click", showStats);
   $("qtResults").addEventListener("click", () => showResult(game.won));
+})();
+</script>
+<script>
+/* ===== Phrazy: guess the secret phrase. Green = right spot, yellow = in this word elsewhere, purple = in another word ===== */
+(function () {
+  const PHRASES = "__PHRAZY__";          // phrase for id n is PHRASES[n - 1]; stored already shuffled
+  const STORE_KEY = "jota.phrazy.v1";
+  const $ = (id) => document.getElementById(id);
+  const W = window.JotaWords;
+  // Histogram rows for the number of guesses a solve took.
+  const BUCKETS = [[1, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [10, 10], [11, 15], [16, Infinity]];
+  const bucketLabel = ([a, b]) => (b === Infinity ? `>${a - 1}` : a === 1 ? `<${b + 1}` : a === b ? `${a}` : `${a}–${b}`);
+  const bucketOf = (n) => BUCKETS.findIndex(([a, b]) => n >= a && n <= b);
+  const RANK = { x: 0, p: 1, y: 2, g: 3 };
+  const KEYS = ["qwertyuiop", "asdfghjkl", "+zxcvbnm-"];
+  // Words a guess may use: the shared dictionary plus plurals and -s verb forms of its words, and A / I.
+  const ONE = new Set(["a", "i"]);
+  const IRREG = new Set("men women children feet teeth mice geese people oxen dice lives wives knives leaves wolves halves loaves thieves shelves calves selves elves".split(" "));
+  const okWord = (w) => ONE.has(w) || IRREG.has(w) || W.isWord(w) || W.isShort(w) || W.isPlural(w);
+
+  function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+  const store = load();
+  // Every solved phrase, oldest first: { at, id, phrase, guesses: exact count, ms, hints }
+  store.history = store.history || [];
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {} }
+  const playedIds = () => new Set(store.history.map((h) => h.id));
+  const nextId = () => { const done = playedIds(); for (let i = 1; i <= PHRASES.length; i++) if (!done.has(i)) return i; return null; };
+
+  let game = null, words = [], flat = "", typed = [], busy = false, fresh = -1;
+
+  function startGame() {
+    const g = store.game;
+    if (!g || g.done || PHRASES[g.id - 1] !== g.phrase) {
+      const id = nextId();
+      if (!id) return false;
+      store.game = { id, phrase: PHRASES[id - 1], guesses: [], revealed: [], hints: 0, elapsed: 0, done: false };
+      save();
+    }
+    game = store.game;
+    words = game.phrase.split(" ");
+    flat = words.join("");
+    resetTyped();
+    return true;
+  }
+  function resetTyped() { typed = [...flat].map((ch, i) => (game.revealed.includes(i) ? ch : "")); }
+
+  // ---------- scoring ----------
+  function score(guess) {
+    const res = guess.map((w) => [...w].map(() => "x"));
+    const rem = words.map((sw, i) => { const c = {}; [...sw].forEach((ch, j) => { if (guess[i][j] !== ch) c[ch] = (c[ch] || 0) + 1; }); return c; });
+    guess.forEach((w, i) => [...w].forEach((ch, j) => { if (words[i][j] === ch) res[i][j] = "g"; }));
+    // Yellow first (a letter left over in the same word), then purple (left over in a different word).
+    guess.forEach((w, i) => [...w].forEach((ch, j) => { if (res[i][j] === "x" && rem[i][ch] > 0) { res[i][j] = "y"; rem[i][ch]--; } }));
+    guess.forEach((w, i) => [...w].forEach((ch, j) => {
+      if (res[i][j] !== "x") return;
+      const k = rem.findIndex((c, kk) => kk !== i && c[ch] > 0);
+      if (k >= 0) { res[i][j] = "p"; rem[k][ch]--; }
+    }));
+    return res;
+  }
+  const split = (s) => { const out = []; let k = 0; for (const w of words) { out.push(s.slice(k, k + w.length)); k += w.length; } return out; };
+
+  // ---------- timer (pauses when hidden) ----------
+  let tStart = null, tTick = null, tSave = 0;
+  const fmt = (ms) => { const t = Math.floor(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+  const elapsed = () => (game ? game.elapsed + (tStart !== null ? performance.now() - tStart : 0) : 0);
+  function showTime() { $("pzTimer").textContent = fmt(elapsed()); $("pzTimer").classList.toggle("paused", tStart === null); }
+  function startTimer() {
+    if (!game || game.done || tStart !== null || $("phrazy").hidden || document.hidden) return;
+    tStart = performance.now();
+    tTick = setInterval(() => {
+      showTime();
+      if (performance.now() - tSave > 5000) { tSave = performance.now(); game.elapsed = elapsed(); tStart = performance.now(); save(); }
+    }, 250);
+  }
+  function stopTimer() { if (tStart === null) return; game.elapsed = elapsed(); tStart = null; clearInterval(tTick); tTick = null; save(); showTime(); }
+  document.addEventListener("visibilitychange", () => (document.hidden ? stopTimer() : startTimer()));
+  addEventListener("pagehide", stopTimer);
+
+  // ---------- rendering ----------
+  function block(letters, marks, cls) {
+    const b = document.createElement("div");
+    b.className = "pz-block" + (cls ? " " + cls : "");
+    let k = 0;
+    const cur = typed.findIndex((ch, i) => !ch && !game.revealed.includes(i));
+    words.forEach((w) => {
+      const wd = document.createElement("div"); wd.className = "pz-word";
+      for (let j = 0; j < w.length; j++, k++) {
+        const t = document.createElement("div");
+        t.className = "pz-t";
+        t.textContent = letters[k] || "";
+        if (marks) { t.classList.add(marks[k]); if (cls === "new") t.style.animationDelay = (k * 0.05) + "s"; }
+        else if (game.revealed.includes(k)) t.classList.add("hint");
+        else if (letters[k]) t.classList.add("filled");
+        else if (k === cur) t.classList.add("cur");
+        wd.appendChild(t);
+      }
+      b.appendChild(wd);
+    });
+    return b;
+  }
+  // Biggest tile (up to 44px) that needs no more lines than the phrase takes at 30px (and never fewer than two allowed).
+  function tileSize(width) {
+    const lines = (t) => {
+      let n = 1, x = 0;
+      for (const w of words) {
+        const ww = w.length * t + (w.length - 1) * 4, gap = x ? t * 0.45 : 0;
+        if (x && x + gap + ww > width) { n++; x = ww; } else x += gap + ww;
+      }
+      return n;
+    };
+    const target = Math.max(2, lines(30));
+    for (let t = 44; t > 22; t--) if (lines(t) <= target && Math.max(...words.map((w) => w.length * t + (w.length - 1) * 4)) <= width) return t;
+    return 22;
+  }
+  function render() {
+    const board = $("pzBoard");
+    board.style.setProperty("--t", tileSize(board.clientWidth) + "px");
+    board.innerHTML = "";
+    game.guesses.forEach((g, i) => {
+      const marks = score(split(g)).flat();
+      const cls = i === fresh ? "new" : "old";
+      board.appendChild(block(g, marks, cls));
+    });
+    if (!game.done) board.appendChild(block(typed, null, ""));
+    fresh = -1;
+    board.scrollTop = board.scrollHeight;
+    // keyboard colors: the best result each letter has had
+    const best = {};
+    game.guesses.forEach((g) => { const m = score(split(g)).flat(); [...g].forEach((ch, i) => { if (!(ch in best) || RANK[m[i]] > RANK[best[ch]]) best[ch] = m[i]; }); });
+    document.querySelectorAll(".pz-k[data-k]").forEach((k) => { k.className = "pz-k" + (best[k.dataset.k] ? " " + best[k.dataset.k] : ""); });
+    $("pzNum").textContent = `#${game.id}`;
+    $("pzHint").disabled = game.done || !hintSpots().length;
+  }
+  function buildKeys() {
+    const box = $("pzKeys");
+    box.innerHTML = "";
+    KEYS.forEach((row) => {
+      const r = document.createElement("div"); r.className = "pz-krow";
+      for (const ch of row) {
+        const k = document.createElement("button"); k.type = "button";
+        if (ch === "+") { k.className = "pz-k wide"; k.textContent = "Enter"; k.dataset.act = "enter"; }
+        else if (ch === "-") { k.className = "pz-k wide"; k.setAttribute("aria-label", "Delete"); k.dataset.act = "del"; k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></svg>'; }
+        else { k.className = "pz-k"; k.textContent = ch; k.dataset.k = ch; }
+        r.appendChild(k);
+      }
+      box.appendChild(r);
+    });
+  }
+
+  let msgTimer = null;
+  function message(text) {
+    const m = $("pzMsg");
+    clearTimeout(msgTimer);
+    m.textContent = text; m.classList.add("show");
+    msgTimer = setTimeout(() => m.classList.remove("show"), 1600);
+  }
+  function shake() {
+    const b = $("pzBoard").lastElementChild;
+    if (!b) return;
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+  }
+
+  // ---------- input ----------
+  function press(k) {
+    if (!game || game.done || busy) return;
+    if (k === "enter") return submit();
+    if (k === "del") {
+      for (let i = typed.length - 1; i >= 0; i--) if (typed[i] && !game.revealed.includes(i)) { typed[i] = ""; break; }
+      return render();
+    }
+    const i = typed.findIndex((ch, j) => !ch && !game.revealed.includes(j));
+    if (i < 0) return;
+    typed[i] = k;
+    render();
+  }
+  function submit() {
+    if (typed.some((ch) => !ch)) { shake(); return message("Fill in every letter"); }
+    const g = typed.join(""), parts = split(g);
+    const badWord = parts.find((w) => !okWord(w));
+    if (badWord) { shake(); return message(`${badWord.toUpperCase()} isn't in the word list`); }
+    if (game.guesses.includes(g)) { shake(); return message("Already guessed"); }
+    game.guesses.push(g);
+    fresh = game.guesses.length - 1;
+    resetTyped();
+    const won = g === flat;
+    if (won) { game.done = true; stopTimer(); }
+    save(); render();
+    if (won) {
+      busy = true;
+      const flipMs = flat.length * 50 + 450;
+      setTimeout(() => { const b = $("pzBoard").lastElementChild; if (b) { b.classList.remove("new"); b.classList.add("won"); } }, flipMs);
+      setTimeout(() => { busy = false; finish(); }, flipMs + 900);
+    }
+  }
+  function hintSpots() {
+    const known = new Set();
+    game.guesses.forEach((g) => [...g].forEach((ch, i) => { if (ch === flat[i]) known.add(i); }));
+    return [...flat].map((_, i) => i).filter((i) => !known.has(i) && !game.revealed.includes(i));
+  }
+  function hint() {
+    if (!game || game.done || busy) return;
+    const spots = hintSpots();
+    if (!spots.length) return;
+    const i = spots[Math.floor(Math.random() * spots.length)];
+    game.revealed.push(i); game.hints = (game.hints || 0) + 1;
+    typed[i] = flat[i];
+    save(); render();
+  }
+
+  function finish() {
+    const n = game.guesses.length, ms = Math.round(game.elapsed);
+    const prevBest = store.history.length ? Math.min(...store.history.map((h) => h.guesses)) : Infinity;
+    store.history.push({ at: Date.now(), id: game.id, phrase: game.phrase, guesses: n, ms, hints: game.hints || 0 });
+    save();
+    showResult(n < prevBest && store.history.length > 1);
+  }
+  function showResult(record) {
+    const n = game.guesses.length, h = game.hints || 0;
+    $("pzResultTitle").textContent = record ? "New best!" : "Got it!";
+    $("pzPhrase").textContent = game.phrase; $("pzPhrase").hidden = false;
+    $("pzResultText").textContent = `${n} guess${n === 1 ? "" : "es"} · ${fmt(game.elapsed)}` + (h ? ` · ${h} hint${h > 1 ? "s" : ""}` : "");
+    $("pzResultText").hidden = false;
+    $("pzRow").hidden = false; $("pzCloseRow").hidden = true;
+    $("pzNext").hidden = !nextId();
+    renderChart(bucketOf(n));
+  }
+  function showStats() {
+    $("pzResultTitle").textContent = "Phrazy stats";
+    $("pzPhrase").hidden = true; $("pzResultText").hidden = true;
+    $("pzRow").hidden = true; $("pzCloseRow").hidden = false;
+    renderChart(-1);
+  }
+  function renderChart(nowBucket) {
+    const h = store.history;
+    const hist = $("pzHist"); hist.innerHTML = "";
+    if (!h.length) {
+      const p = document.createElement("p"); p.className = "hist-empty"; p.textContent = "Solve a phrase to start your guess chart"; hist.appendChild(p);
+    } else {
+      const dist = BUCKETS.map(([a, b]) => h.filter((x) => x.guesses >= a && x.guesses <= b).length), max = Math.max(1, ...dist);
+      BUCKETS.forEach((bk, i) => {
+        const row = document.createElement("div"); row.className = "hist-row" + (i === nowBucket ? " now" : "");
+        const l = document.createElement("span"); l.textContent = bucketLabel(bk);
+        const b = document.createElement("b"); b.textContent = dist[i]; b.style.setProperty("--w", Math.max(8, (dist[i] / max) * 100) + "%");
+        row.append(l, b); hist.appendChild(row);
+      });
+    }
+    const avg = h.length ? (h.reduce((t, x) => t + x.guesses, 0) / h.length).toFixed(1) : "–";
+    const fewest = h.length ? Math.min(...h.map((x) => x.guesses)) : "–";
+    const bestT = h.length ? fmt(Math.min(...h.map((x) => x.ms))) : "–";
+    $("pzStats").innerHTML = "";
+    [["Solved", h.length], ["Avg guesses", avg], ["Fewest", fewest], ["Best time", bestT]].forEach(([k, v]) => {
+      const d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+      b.textContent = v; s.textContent = k; d.append(b, s); $("pzStats").appendChild(d);
+    });
+    $("pzSheet").hidden = false;
+  }
+
+  // ---------- screens ----------
+  function open() {
+    if (!startGame()) { $("pzProg").textContent = "All phrases played\nMore coming soon"; return; }
+    busy = false; fresh = -1;
+    W.warm();
+    document.querySelectorAll(".screen").forEach((el) => (el.hidden = el.id !== "phrazy"));
+    $("pzSheet").hidden = true;
+    render(); showTime(); startTimer();
+  }
+  function goHome() { stopTimer(); $("pzSheet").hidden = true; window.JotaHome(); }
+  function updateCard() {
+    const h = store.history, g = store.game, lines = [];
+    if (g && !g.done && g.guesses.length) lines.push(`Continue, guess ${g.guesses.length + 1}`);
+    if (h.length) lines.push(`${h.length} solved`, `Avg ${(h.reduce((t, x) => t + x.guesses, 0) / h.length).toFixed(1)} guesses`);
+    lines.push(nextId() || (g && !g.done) ? `${playedIds().size}/${PHRASES.length} played` : "All phrases played");
+    $("pzProg").textContent = lines.join("\n");
+  }
+  buildKeys();
+  $("pzKeys").addEventListener("click", (e) => {
+    const k = e.target.closest(".pz-k");
+    if (k) press(k.dataset.act || k.dataset.k);
+  });
+  document.addEventListener("keydown", (e) => {
+    if ($("phrazy").hidden || !$("pzSheet").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Enter") { e.preventDefault(); press("enter"); }
+    else if (e.key === "Backspace") { e.preventDefault(); press("del"); }
+    else if (/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase());
+  });
+  addEventListener("resize", () => { if (!$("phrazy").hidden && game) render(); });
+  (window.JotaHomeHooks = window.JotaHomeHooks || []).push(() => { stopTimer(); updateCard(); });
+  updateCard();
+  $("pzPlay").addEventListener("click", open);
+  $("pzMenu").addEventListener("click", goHome);
+  $("pzHome").addEventListener("click", goHome);
+  $("pzHint").addEventListener("click", hint);
+  $("pzNext").addEventListener("click", open);
+  $("pzClose").addEventListener("click", () => ($("pzSheet").hidden = true));
+  $("pzStatsBtn").addEventListener("click", showStats);
 })();
 </script>

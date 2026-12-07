@@ -326,6 +326,11 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
 .pz-k.y { background: var(--q0); color: var(--q-ink); }
 .pz-k.p { background: var(--q3); color: var(--q-ink); }
 .pz-k.x { background: color-mix(in srgb, var(--tile) 35%, var(--bg)); color: var(--muted); }
+.pz-help { gap: 12px; max-height: calc(100% - 40px); overflow-y: auto; }
+.pz-help p { color: var(--ink); font-size: 1.02rem; line-height: 1.4; }
+.pz-help .pz-block { --t: 38px; justify-content: center; margin-top: 4px; }
+.pz-help .cap { margin-bottom: 4px; }
+.pz-t.n { background: var(--tile); color: var(--ink); border: 0; }
 .pz-phrase { font-size: 1.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); line-height: 1.15; }
 .pz-legend { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.85rem; font-weight: 600; padding: 2px 0 4px; }
 .pz-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
@@ -405,7 +410,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <button class="card-stats" id="pzStatsBtn" type="button" aria-label="Phrazy stats"><svg viewBox="0 0 32 32"><path d="M8 25V16M16 25V8M24 25V13"/></svg></button>
     <button class="size-btn" id="pzPlay" type="button"><b>Play</b><small id="pzProg"></small></button>
   </article>
-  <p class="version">Version Dec 6, 10:13 PM</p>
+  <p class="version">Version Dec 6, 10:20 PM</p>
   <button class="try-float" id="tryPz" type="button" hidden>
     <span><small>NEW GAME</small>Try Phrazy</span>
   </button>
@@ -532,6 +537,9 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <span class="timer" id="pzTimer" aria-label="Time">0:00</span>
     <span class="spacer"></span>
     <span class="size-tag qt-num" id="pzNum"></span>
+    <button class="icon-btn" id="pzHelp" type="button" aria-label="How to play">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v.5"/><path d="M16 22.5v.5"/></svg>
+    </button>
     <button class="icon-btn" id="pzHint" type="button" aria-label="Reveal a letter">
       <svg viewBox="0 0 32 32"><path d="M12 22c0-3-4-5-4-10a8 8 0 0 1 16 0c0 5-4 7-4 10z"/><path d="M12.5 26h7M14 29.5h4"/></svg>
     </button>
@@ -556,6 +564,29 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; bo
     <div class="row one" id="pzCloseRow" hidden>
       <button class="btn primary" id="pzClose" type="button">Close</button>
     </div>
+  </div>
+</div>
+
+<div class="sheet-back" id="pzHelpSheet" hidden>
+  <div class="sheet pz-help" role="dialog" aria-labelledby="pzHelpTitle">
+    <h3 id="pzHelpTitle">How to play</h3>
+    <p>Find the secret phrase. After each guess, the colors help you:</p>
+    <div class="pz-block" aria-label="DUSK BIT with D purple">
+      <div class="pz-word"><div class="pz-t p">D</div><div class="pz-t n">U</div><div class="pz-t n">S</div><div class="pz-t n">K</div></div>
+      <div class="pz-word"><div class="pz-t n">B</div><div class="pz-t n">I</div><div class="pz-t n">T</div></div>
+    </div>
+    <p class="cap">D is in the phrase, but not in the first word.</p>
+    <div class="pz-block" aria-label="SHOW YES with S green and Y yellow">
+      <div class="pz-word"><div class="pz-t g">S</div><div class="pz-t n">H</div><div class="pz-t n">O</div><div class="pz-t n">W</div></div>
+      <div class="pz-word"><div class="pz-t y">Y</div><div class="pz-t n">E</div><div class="pz-t n">S</div></div>
+    </div>
+    <p class="cap">S is in the right spot. Y is in the second word, but in a different spot.</p>
+    <div class="pz-block" aria-label="SNOW DAY, all green">
+      <div class="pz-word"><div class="pz-t g">S</div><div class="pz-t g">N</div><div class="pz-t g">O</div><div class="pz-t g">W</div></div>
+      <div class="pz-word"><div class="pz-t g">D</div><div class="pz-t g">A</div><div class="pz-t g">Y</div></div>
+    </div>
+    <p class="cap">This is the phrase.</p>
+    <div class="row one"><button class="btn primary" id="pzHelpClose" type="button">Got it</button></div>
   </div>
 </div>
 
@@ -1204,7 +1235,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     stopTimer();
     $("midword").hidden = true; $("mwSheet").hidden = true;
     $("quads").hidden = true; $("qtSheet").hidden = true;
-    $("phrazy").hidden = true; $("pzSheet").hidden = true;
+    $("phrazy").hidden = true; $("pzSheet").hidden = true; $("pzHelpSheet").hidden = true;
     (window.JotaHomeHooks || []).forEach((f) => f());
     $("game").hidden = true; $("winSheet").hidden = true; $("home").hidden = false;
     document.querySelectorAll(".level-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === level)));
@@ -2085,8 +2116,12 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     document.querySelectorAll(".screen").forEach((el) => (el.hidden = el.id !== "phrazy"));
     $("pzSheet").hidden = true;
     render(); showTime(); startTimer();
+    // First visit: explain the colors before the first guess.
+    if (!store.howSeen) showHelp();
   }
-  function goHome() { stopTimer(); $("pzSheet").hidden = true; window.JotaHome(); }
+  function showHelp() { $("pzHelpSheet").hidden = false; }
+  function closeHelp() { $("pzHelpSheet").hidden = true; if (!store.howSeen) { store.howSeen = true; save(); } }
+  function goHome() { stopTimer(); $("pzSheet").hidden = true; $("pzHelpSheet").hidden = true; window.JotaHome(); }
   function updateCard() {
     const h = store.history, g = store.game, lines = [];
     if (g && !g.done && g.guesses.length) lines.push(`Continue, guess ${g.guesses.length + 1}`);
@@ -2103,7 +2138,7 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
     if (k) press(k.dataset.act || k.dataset.k);
   });
   document.addEventListener("keydown", (e) => {
-    if ($("phrazy").hidden || !$("pzSheet").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ($("phrazy").hidden || !$("pzSheet").hidden || !$("pzHelpSheet").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "Enter") { e.preventDefault(); press("enter"); }
     else if (e.key === "Backspace") { e.preventDefault(); press("del"); }
     else if (/^[a-z]$/i.test(e.key)) press(e.key.toLowerCase());
@@ -2115,6 +2150,9 @@ if (typeof module !== "undefined") module.exports = { generatePuzzle, buildTrie,
   $("pzMenu").addEventListener("click", goHome);
   $("pzHome").addEventListener("click", goHome);
   $("pzHint").addEventListener("click", hint);
+  $("pzHelp").addEventListener("click", showHelp);
+  $("pzHelpClose").addEventListener("click", closeHelp);
+  $("pzHelpSheet").addEventListener("click", (e) => { if (e.target === $("pzHelpSheet")) closeHelp(); });
   $("pzNext").addEventListener("click", open);
   $("pzClose").addEventListener("click", () => ($("pzSheet").hidden = true));
   $("pzStatsBtn").addEventListener("click", showStats);

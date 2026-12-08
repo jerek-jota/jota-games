@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on install, and every later visit
 // is served from the cache first while a fresh copy downloads in the background.
-const CACHE = "jota-a639613104";
+const CACHE = "jota-53556f431a";
 const CORE = [
   "./",
   "index.html",

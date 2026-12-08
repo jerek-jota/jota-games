@@ -387,9 +387,7 @@ adulators
 adulterants
 adulterates
 adulterations
-adulterers
 adulteresses
-adulteries
 adults
 adumbrates
 advancements
@@ -3317,7 +3315,6 @@ broomcorns
 brooms
 broomsticks
 bros
-brothels
 brotherhoods
 brothers
 broths
@@ -5383,7 +5380,6 @@ concourses
 concretes
 concretions
 concretizes
-concubines
 concurrences
 concurs
 concussions
@@ -8565,7 +8561,6 @@ eras
 erasers
 erases
 erasures
-erections
 erectors
 erects
 eremites
@@ -11304,7 +11299,6 @@ hardtops
 hardwoods
 harebells
 harelips
-harems
 hares
 haricots
 harks
@@ -11944,7 +11938,6 @@ hotplates
 hotpots
 hots
 hotshots
-hotties
 hounds
 hourglasses
 hours
@@ -16359,7 +16352,6 @@ nucleotides
 nudes
 nudges
 nudibranchs
-nudists
 nuggets
 nuisances
 nukes
@@ -17815,7 +17807,6 @@ perusals
 peruses
 pervades
 pervasions
-perversions
 perviousnesses
 pervs
 pes
@@ -19883,7 +19874,6 @@ redesigns
 redheads
 redivides
 redlines
-rednecks
 redoes
 redoubles
 redoubts
@@ -21482,7 +21472,6 @@ sewellels
 sewers
 sews
 sexagenarians
-sexists
 sexlessnesses
 sexologists
 sexpots
@@ -22509,9 +22498,6 @@ spandrels
 spangles
 spangs
 spaniels
-spankers
-spankings
-spanks
 spanners
 spans
 spareribs
@@ -25999,7 +25985,6 @@ vows
 voyagers
 voyages
 voyageurs
-voyeurs
 vulcanites
 vulcanizes
 vulcanologies
@@ -26299,7 +26284,6 @@ welshes
 welters
 welterweights
 welts
-wenches
 wends
 westerlies
 westerners
